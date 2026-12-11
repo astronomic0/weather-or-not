@@ -5,8 +5,9 @@ A minimal, tactile weather app for Mac and the web.
 **Web:** <https://astronomic0.github.io/weather-or-not/>
 **Mac:** [latest release](https://github.com/astronomic0/weather-or-not/releases/latest)
 
-So far: live current conditions for any city, a swipeable giant number
-(temperature, feels like, wind, humidity, UV, rain chance, pressure), themes,
+So far: live conditions for any city, a swipeable giant number
+(temperature, feels like, wind, humidity, UV, rain chance, pressure), a 48-hour
+strip with a 3D scrub dial, a 7-day outlook, themes,
 click sounds, a °C/°F switch and an update button. See [`PLAN.md`](./PLAN.md) for what is coming and
 [`CHANGELOG.md`](./CHANGELOG.md) for what has changed.
 

@@ -7,13 +7,14 @@ function initial(): Settings {
   // Fahrenheit where the locale is the US, Liberia or Myanmar; Celsius elsewhere.
   const region = new Intl.Locale(navigator.language).maximize().region;
   const unit = region && ['US', 'LR', 'MM'].includes(region) ? 'F' : 'C';
+  const hour12 = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hour12 ?? true;
   let raw: string | null = null;
   try {
     raw = localStorage.getItem(KEY);
   } catch {
     // Storage can be blocked in private browsing.
   }
-  return parseSettings(raw, { ...DEFAULTS, unit });
+  return parseSettings(raw, { ...DEFAULTS, unit, hour12 });
 }
 
 export function useSettings() {

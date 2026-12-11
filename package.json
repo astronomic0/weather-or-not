@@ -1,7 +1,7 @@
 {
   "name": "weather-or-not",
   "productName": "Weather or Not",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A minimal, tactile weather app.",
   "author": "astronomic0",
   "private": true,
@@ -20,12 +20,14 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",

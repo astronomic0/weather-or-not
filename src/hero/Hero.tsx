@@ -1,7 +1,23 @@
 import type { Settings } from '../lib/settings';
 import { Digits } from '../ui/Digits';
-import { reading, type Metric, type Place } from '../weather/model';
+import { ago, reading, type Conditions, type Metric, type Place } from '../weather/model';
 import type { WeatherState } from '../weather/useWeather';
+
+/** The giant number with its unit and a line underneath. */
+export function Big({ conditions, metric, unit, sub }: { conditions: Conditions; metric: Metric; unit: Settings['unit']; sub?: string }) {
+  const r = reading(metric, conditions, unit);
+  return (
+    <>
+      <div className="big" style={{ '--length': r.value.length + (r.unit.length > 2 ? 3 : r.unit ? 2 : 0) } as React.CSSProperties} role="status" aria-label={`${metric} ${r.value} ${r.unit}`}>
+        <Digits text={r.value} />
+        {r.unit && <span className="unit">{r.unit}</span>}
+      </div>
+      <p className="sub">{sub ?? r.sub}</p>
+    </>
+  );
+}
+
+export const placeName = (p: Place) => (p.region ? `${p.name}, ${p.region}` : p.name);
 
 export function Hero({ state, place, metric, unit, retry, choose }: {
   state: WeatherState;
@@ -23,8 +39,8 @@ export function Hero({ state, place, metric, unit, retry, choose }: {
       </div>
     );
   }
-  const weather = 'weather' in state ? state.weather : null;
-  if (!weather) {
+  const saved = state.saved;
+  if (!saved) {
     return (
       <div className="stage">
         <div className="big" style={{ '--length': 4 } as React.CSSProperties}>
@@ -43,22 +59,15 @@ export function Hero({ state, place, metric, unit, retry, choose }: {
       </div>
     );
   }
-  const r = reading(metric, weather, unit);
-  const stale = state.status === 'error';
   return (
     <div className="stage">
-      <div className="big" style={{ '--length': r.value.length + (r.unit.length > 2 ? 3 : r.unit ? 2 : 0) } as React.CSSProperties} role="status" aria-label={`${metric} ${r.value} ${r.unit}`}>
-        <Digits text={r.value} />
-        {r.unit && <span className="unit">{r.unit}</span>}
-      </div>
-      <p className="sub">{r.sub}</p>
+      <Big conditions={saved.weather} metric={metric} unit={unit} />
       <button className="chip" onClick={choose} title="Change place (P)">
-        {place.name}
-        {place.region && `, ${place.region}`}
+        {placeName(place)}
       </button>
-      {stale && (
+      {state.status === 'error' && (
         <button className="note" onClick={retry}>
-          Out of date. Could not refresh. Try again
+          Out of date, updated {ago(Date.now() - saved.at)}. Try again
         </button>
       )}
     </div>

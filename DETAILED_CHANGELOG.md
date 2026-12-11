@@ -2,6 +2,16 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.2.0 — 2026-12-11
+
+- One request now returns current conditions, 7 days of hourly data and daily summaries. The app keeps the 48 hours starting with the current hour (the hourly table starts at midnight, so earlier hours are dropped).
+- An hour missing any of its core numbers is skipped, not shown as zero. Missing rain chance or UV count as 0; a missing day is dropped.
+- Times are wall-clock times at the chosen place. They are formatted from their own numbers rather than converted through your time zone, so Tokyo's 3 PM reads 3 PM wherever you are.
+- The saved copy includes hours and days, is stamped with when it was fetched and which place it is for, and is checked again when read. A copy for another place is never shown.
+- The hour dial stops at the ends of the 48 hours instead of wrapping. At an end the knob can turn a little further than the number; it lines up again on the next change.
+- Arrow keys and swipes move the measure on Now and the hour on Hourly. The Week screen ignores them.
+- 12/24 hour starts from your locale. The dial and 3D scene are the same code as Right on Time's.
+
 ## 1.1.0 — 2026-12-11
 
 - Data comes from Open-Meteo: one forecast request (current conditions plus today's hourly UV and rain chance) and one city search. Values are kept in metric and converted when shown, so switching °C/°F never refetches.

@@ -61,3 +61,75 @@ describe('display', () => {
     expect(uvLevel(7)).toBe('High');
   });
 });
+
+import { ago, HOURS_SHOWN, hourLabel, parseSaved, wall, weekday } from '../src/weather/model';
+
+const hourly = (times: string[]) => ({
+  time: times,
+  temperature_2m: times.map((_, i) => 20 + i),
+  apparent_temperature: times.map((_, i) => 19 + i),
+  relative_humidity_2m: times.map(() => 50),
+  precipitation_probability: times.map((_, i) => i * 10),
+  weather_code: times.map(() => 3),
+  pressure_msl: times.map(() => 1010),
+  wind_speed_10m: times.map(() => 10),
+  wind_direction_10m: times.map(() => 90),
+  uv_index: times.map(() => 1),
+  is_day: times.map(() => 1),
+});
+
+describe('forecast', () => {
+  const times = Array.from({ length: 72 }, (_, i) => `2026-12-${11 + Math.floor(i / 24)}T${String(i % 24).padStart(2, '0')}:00`);
+  const full = {
+    current: { ...response.current, time: '2026-12-11T05:30' },
+    hourly: hourly(times),
+    daily: {
+      time: ['2026-12-11', '2026-12-12', 'bad'],
+      weather_code: [1, 61, 1],
+      temperature_2m_max: [24, 18, 10],
+      temperature_2m_min: [14, 9, null],
+      precipitation_probability_max: [10, 80, 0],
+      uv_index_max: [5, 2, 0],
+    },
+  };
+  it('starts the hours at the current hour and stops at 48', () => {
+    const w = parseWeather(full)!;
+    expect(w.hours).toHaveLength(HOURS_SHOWN);
+    expect(w.hours[0]).toMatchObject({ time: '2026-12-11T05:00', temp: 25 });
+    expect(w.rain).toBe(50);
+  });
+  it('reads days and drops a broken one', () => {
+    const w = parseWeather(full)!;
+    expect(w.days).toEqual([
+      { date: '2026-12-11', code: 1, high: 24, low: 14, rain: 10, uv: 5 },
+      { date: '2026-12-12', code: 61, high: 18, low: 9, rain: 80, uv: 2 },
+    ]);
+  });
+  it('skips an hour with a missing number', () => {
+    const broken = hourly(times);
+    broken.temperature_2m[6] = null as unknown as number;
+    expect(parseWeather({ ...full, hourly: broken })!.hours).toHaveLength(HOURS_SHOWN - 1);
+  });
+  it('accepts its own saved copy and rejects damaged ones', () => {
+    const w = parseWeather(full)!;
+    expect(parseSaved(JSON.parse(JSON.stringify(w)))).toEqual(w);
+    expect(parseSaved({ ...w, hours: [{ time: 'x' }] })).toBeNull();
+    expect(parseSaved({ ...w, days: null })).toBeNull();
+    expect(parseSaved(null)).toBeNull();
+  });
+});
+
+describe('time words', () => {
+  it('says how long ago', () => {
+    expect(ago(30_000)).toBe('just now');
+    expect(ago(5 * 60_000)).toBe('5 min ago');
+    expect(ago(2 * 3_600_000)).toBe('2 hours ago');
+    expect(ago(30 * 3_600_000)).toBe('yesterday');
+  });
+  it('formats a place’s wall-clock time without shifting it', () => {
+    expect(wall('2026-12-11T17:00').toISOString()).toBe('2026-12-11T17:00:00.000Z');
+    expect(hourLabel('2026-12-11T17:00', false)).toMatch(/17/);
+    expect(weekday('2026-12-11')).toBe('Fri');
+    expect(wall('nonsense').getTime()).toBeNaN();
+  });
+});

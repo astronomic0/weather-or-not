@@ -8,8 +8,8 @@ export interface Place {
   lon: number;
 }
 
-/** Current conditions, always in metric units; converted for display. */
-export interface Weather {
+/** Conditions at one moment, always in metric units; converted for display. */
+export interface Conditions {
   /** Local time at the place, e.g. 2026-12-11T17:45. */
   time: string;
   temp: number;
@@ -23,18 +23,54 @@ export interface Weather {
   code: number;
   isDay: boolean;
   uv: number;
-  /** Chance of rain this hour, percent. */
+  /** Chance of rain, percent. */
   rain: number;
 }
 
+export interface Day {
+  /** Local date, e.g. 2026-12-11. */
+  date: string;
+  code: number;
+  high: number;
+  low: number;
+  rain: number;
+  uv: number;
+}
+
+export interface Weather extends Conditions {
+  /** The next 48 hours, starting with the current hour. */
+  hours: Conditions[];
+  /** Today and the next six days. */
+  days: Day[];
+}
+
+export const HOURS_SHOWN = 48;
+
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const list = (table: Record<string, unknown> | undefined, key: string, i: number) => {
+  const values = table?.[key];
+  return Array.isArray(values) ? num(values[i]) : null;
+};
+
+/** One hour out of Open-Meteo's hourly table, or null if a number is missing. */
+function hourAt(table: Record<string, unknown>, i: number): Conditions | null {
+  const time = Array.isArray(table.time) ? table.time[i] : undefined;
+  const need = ['temperature_2m', 'apparent_temperature', 'relative_humidity_2m', 'wind_speed_10m', 'wind_direction_10m', 'pressure_msl', 'weather_code'].map((k) =>
+    list(table, k, i),
+  );
+  if (typeof time !== 'string' || need.some((v) => v === null)) return null;
+  const [temp, feels, humidity, wind, windFrom, pressure, code] = need as number[];
+  return {
+    time, temp: temp!, feels: feels!, humidity: humidity!, wind: wind!, windFrom: windFrom!, pressure: pressure!, code: code!,
+    isDay: list(table, 'is_day', i) !== 0,
+    uv: list(table, 'uv_index', i) ?? 0,
+    rain: list(table, 'precipitation_probability', i) ?? 0,
+  };
+}
 
 /** Reads Open-Meteo's forecast response. Returns null if anything needed is missing. */
 export function parseWeather(json: unknown): Weather | null {
-  const j = json as {
-    current?: Record<string, unknown>;
-    hourly?: { time?: unknown; precipitation_probability?: unknown; uv_index?: unknown };
-  };
+  const j = json as { current?: Record<string, unknown>; hourly?: Record<string, unknown>; daily?: Record<string, unknown> };
   const c = j?.current;
   if (!c || typeof c.time !== 'string') return null;
   const temp = num(c.temperature_2m);
@@ -46,23 +82,52 @@ export function parseWeather(json: unknown): Weather | null {
   const code = num(c.weather_code);
   if ([temp, feels, humidity, wind, windFrom, pressure, code].some((v) => v === null)) return null;
 
-  // The hourly lists are for today; take the hour we are in.
+  // The hourly table starts at midnight today; find the hour we are in.
   const times = Array.isArray(j.hourly?.time) ? (j.hourly!.time as unknown[]) : [];
   const at = times.findIndex((t) => typeof t === 'string' && t.slice(0, 13) === (c.time as string).slice(0, 13));
-  const hourly = (list: unknown) => (Array.isArray(list) && at >= 0 ? num(list[at]) : null);
+  const hours: Conditions[] = [];
+  if (at >= 0 && j.hourly) {
+    for (let i = at; i < Math.min(times.length, at + HOURS_SHOWN); i++) {
+      const h = hourAt(j.hourly, i);
+      if (h) hours.push(h);
+    }
+  }
+
+  const days: Day[] = [];
+  const dates = Array.isArray(j.daily?.time) ? (j.daily!.time as unknown[]) : [];
+  dates.forEach((date, i) => {
+    const code = list(j.daily, 'weather_code', i);
+    const high = list(j.daily, 'temperature_2m_max', i);
+    const low = list(j.daily, 'temperature_2m_min', i);
+    if (typeof date !== 'string' || code === null || high === null || low === null) return;
+    days.push({ date, code, high, low, rain: list(j.daily, 'precipitation_probability_max', i) ?? 0, uv: list(j.daily, 'uv_index_max', i) ?? 0 });
+  });
+
   return {
-    time: c.time,
-    temp: temp!,
-    feels: feels!,
-    humidity: humidity!,
-    wind: wind!,
-    windFrom: windFrom!,
-    pressure: pressure!,
-    code: code!,
+    time: c.time, temp: temp!, feels: feels!, humidity: humidity!, wind: wind!, windFrom: windFrom!, pressure: pressure!, code: code!,
     isDay: c.is_day !== 0,
-    uv: hourly(j.hourly?.uv_index) ?? 0,
-    rain: hourly(j.hourly?.precipitation_probability) ?? 0,
+    uv: list(j.hourly, 'uv_index', at) ?? 0,
+    rain: list(j.hourly, 'precipitation_probability', at) ?? 0,
+    hours,
+    days,
   };
+}
+
+const isConditions = (x: unknown): x is Conditions => {
+  const c = x as Record<string, unknown> | null;
+  return !!c && typeof c.time === 'string' && typeof c.isDay === 'boolean' &&
+    ['temp', 'feels', 'humidity', 'wind', 'windFrom', 'pressure', 'code', 'uv', 'rain'].every((k) => num(c[k]) !== null);
+};
+const isDay = (x: unknown): x is Day => {
+  const d = x as Record<string, unknown> | null;
+  return !!d && typeof d.date === 'string' && ['code', 'high', 'low', 'rain', 'uv'].every((k) => num(d[k]) !== null);
+};
+
+/** A copy saved on this device: checked again, since it may be old or damaged. */
+export function parseSaved(raw: unknown): Weather | null {
+  const w = raw as Weather | null;
+  if (!isConditions(w) || !Array.isArray(w.hours) || !Array.isArray(w.days)) return null;
+  return w.hours.every(isConditions) && w.days.every(isDay) ? w : null;
 }
 
 /** Reads Open-Meteo's city search response. */
@@ -137,7 +202,7 @@ export interface Reading {
 export const METRICS = ['Temp', 'Feels like', 'Wind', 'Humidity', 'UV', 'Rain', 'Pressure'] as const;
 export type Metric = (typeof METRICS)[number];
 
-export function reading(metric: Metric, w: Weather, unit: Settings['unit']): Reading {
+export function reading(metric: Metric, w: Conditions, unit: Settings['unit']): Reading {
   const f = unit === 'F';
   const deg = (c: number) => String(Math.round(f ? toF(c) : c));
   switch (metric) {
@@ -157,3 +222,28 @@ export function reading(metric: Metric, w: Weather, unit: Settings['unit']): Rea
       return { value: f ? toInHg(w.pressure).toFixed(2) : String(Math.round(w.pressure)), unit: f ? 'inHg' : 'hPa', sub: 'At sea level' };
   }
 }
+
+/** How long ago something happened, in plain words. */
+export function ago(ms: number): string {
+  const minutes = Math.floor(ms / 60_000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+  const days = Math.floor(hours / 24);
+  return days === 1 ? 'yesterday' : `${days} days ago`;
+}
+
+/** A wall-clock time at the place, as a Date whose UTC fields are those numbers (format it with timeZone 'UTC'). */
+export function wall(local: string): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(local);
+  return m ? new Date(Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!, +(m[4] ?? 0), +(m[5] ?? 0))) : new Date(NaN);
+}
+
+const format = (local: string, options: Intl.DateTimeFormatOptions) => {
+  const date = wall(local);
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleString(undefined, { ...options, timeZone: 'UTC' });
+};
+export const hourLabel = (local: string, hour12: boolean) => format(local, { hour: 'numeric', hour12 });
+export const weekday = (local: string) => format(local, { weekday: 'short' });
+export const hourDay = (local: string, hour12: boolean) => format(local, { weekday: 'short', hour: 'numeric', hour12 });

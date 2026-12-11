@@ -21,6 +21,20 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.2.0 — 2026-12-11
+
+### Added
+
+- **Hourly screen.** Press H or click Hourly. A strip shows the next 48 hours with temperature and rain chance. Turn the 3D dial, use ← and →, swipe, or click an hour, and the giant number shows that hour for the measure you picked.
+- **Week screen.** Press W or click Week. Seven days with conditions, rain chance, and a bar showing each day's low and high.
+- **Now screen.** Press N. The measures (Temp to Pressure) now sit under the number and work on Now and Hourly.
+- **12 or 24 hour.** Press K to switch how hours are shown.
+- **Saved forecast.** The whole forecast is kept on your device. Offline, the app shows it, says it is out of date and how long ago it was fetched.
+
+### Changed
+
+- **Screen names at the top** are now Now, Hourly and Week.
+
 ## 1.1.0 — 2026-12-11
 
 ### Added

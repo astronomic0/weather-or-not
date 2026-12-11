@@ -21,9 +21,10 @@ export interface Settings {
   sound: boolean;
   pack: Pack;
   unit: (typeof UNITS)[number];
+  hour12: boolean;
 }
 
-export const DEFAULTS: Settings = { theme: 'system', accent: -1, sound: true, pack: 'mechanical', unit: 'C' };
+export const DEFAULTS: Settings = { theme: 'system', accent: -1, sound: true, pack: 'mechanical', unit: 'C', hour12: true };
 
 /** Reads saved settings, falling back field by field if anything is missing or damaged. */
 export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS): Settings {
@@ -40,5 +41,6 @@ export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS)
     sound: typeof saved.sound === 'boolean' ? saved.sound : defaults.sound,
     pack: PACKS.find((p) => p === saved.pack) ?? defaults.pack,
     unit: UNITS.find((u) => u === saved.unit) ?? defaults.unit,
+    hour12: typeof saved.hour12 === 'boolean' ? saved.hour12 : defaults.hour12,
   };
 }
