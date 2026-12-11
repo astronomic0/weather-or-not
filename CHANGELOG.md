@@ -21,21 +21,6 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
-## 1.3.0 — 2026-12-11
-
-### Added
-
-- **Places screen.** Press P or click Places. Save up to 12 cities and see them all at once.
-- **Grid, List and Globe.** Grid tiles and list rows show each place's temperature, conditions, high and low, and local time. The 3D globe shows where they are with the day and night line; drag to spin it and click a tag to open that place.
-- **Add and remove places.** Press A or **+ Add a place** to search. Hover a place and click × to remove it.
-- **Use my location.** Adds where you are, rounded to about a kilometre. On the Mac app this may not work (see the manual); searching always does.
-- **Press V** to switch between Grid, List and Globe.
-
-### Changed
-
-- **Clicking the place name** under the number now opens Places.
-- **The city you chose before** is kept and added to your places.
-
 ## 1.2.0 — 2026-12-11
 
 ### Added

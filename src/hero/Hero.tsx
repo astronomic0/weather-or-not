@@ -19,14 +19,13 @@ export function Big({ conditions, metric, unit, sub }: { conditions: Conditions;
 
 export const placeName = (p: Place) => (p.region ? `${p.name}, ${p.region}` : p.name);
 
-export function Hero({ state, place, metric, unit, retry, choose, showPlaces }: {
+export function Hero({ state, place, metric, unit, retry, choose }: {
   state: WeatherState;
   place: Place | null;
   metric: Metric;
   unit: Settings['unit'];
   retry: () => void;
   choose: () => void;
-  showPlaces: () => void;
 }) {
   if (!place || state.status === 'none') {
     return (
@@ -63,7 +62,7 @@ export function Hero({ state, place, metric, unit, retry, choose, showPlaces }: 
   return (
     <div className="stage">
       <Big conditions={saved.weather} metric={metric} unit={unit} />
-      <button className="chip" onClick={showPlaces} title="Your places (P)">
+      <button className="chip" onClick={choose} title="Change place (P)">
         {placeName(place)}
       </button>
       {state.status === 'error' && (

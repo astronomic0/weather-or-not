@@ -133,33 +133,3 @@ describe('time words', () => {
     expect(wall('nonsense').getTime()).toBeNaN();
   });
 });
-
-import { clockLabel, MAX_PLACES, parseOverviews, parsePlaceList, placeKey } from '../src/weather/model';
-
-describe('saved places', () => {
-  const p = (n: number) => ({ name: `P${n}`, region: '', lat: n, lon: n });
-  it('drops bad, duplicate and surplus entries', () => {
-    expect(parsePlaceList(null)).toEqual([]);
-    expect(parsePlaceList([p(1), p(1), { name: 'x' }, 'no', p(2)])).toEqual([p(1), p(2)]);
-    expect(parsePlaceList(Array.from({ length: 30 }, (_, i) => p(i + 1)))).toHaveLength(MAX_PLACES);
-  });
-  it('treats places a few metres apart as the same', () => {
-    expect(placeKey({ name: 'a', region: '', lat: 41.8781, lon: -87.6298 })).toBe(placeKey({ name: 'b', region: '', lat: 41.8779, lon: -87.6301 }));
-  });
-});
-
-describe('overviews', () => {
-  const one = { current: { time: '2026-12-11T17:45', temperature_2m: 3.1, weather_code: 71, is_day: 0 }, daily: { temperature_2m_max: [5], temperature_2m_min: [-2] } };
-  it('reads one place sent as an object', () => {
-    expect(parseOverviews(one, 1)).toEqual([{ time: '2026-12-11T17:45', temp: 3.1, code: 71, isDay: false, high: 5, low: -2 }]);
-  });
-  it('reads several places sent as a list, with null for a broken one', () => {
-    const out = parseOverviews([one, { current: {} }], 3);
-    expect(out[0]).not.toBeNull();
-    expect(out[1]).toBeNull();
-    expect(out[2]).toBeNull();
-  });
-  it('formats a local clock time', () => {
-    expect(clockLabel('2026-12-11T17:45', false)).toMatch(/17:45/);
-  });
-});

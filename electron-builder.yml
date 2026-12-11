@@ -12,9 +12,6 @@ mac:
   icon: public/icon-1024.png
   identity: "-" # ad-hoc signature: required to run on Apple Silicon
   hardenedRuntime: false
-  extendInfo:
-    NSLocationUsageDescription: Weather or Not uses your location only to show the weather where you are.
-    NSLocationWhenInUseUsageDescription: Weather or Not uses your location only to show the weather where you are.
   artifactName: Weather-or-Not-${version}-universal-mac.${ext}
   target:
     - target: dmg

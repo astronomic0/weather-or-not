@@ -4,8 +4,6 @@ export interface Colors {
   accent: string;
   /** The body of the 3D dial and buttons. */
   control: string;
-  ocean: string;
-  land: string;
 }
 
 export interface Theme extends Colors {
@@ -18,26 +16,24 @@ export const COLOR_NAMES: { key: keyof Colors; label: string }[] = [
   { key: 'ink', label: 'Numbers and text' },
   { key: 'accent', label: 'Accent' },
   { key: 'control', label: 'Dial and buttons' },
-  { key: 'ocean', label: 'Globe ocean' },
-  { key: 'land', label: 'Globe land' },
 ];
 
-const theme = (id: string, name: string, bg: string, ink: string, accent: string, control: string, ocean: string, land: string): Theme => ({
-  id, name, bg, ink, accent, control, ocean, land,
+const theme = (id: string, name: string, bg: string, ink: string, accent: string, control: string): Theme => ({
+  id, name, bg, ink, accent, control,
 });
 
-export const LIGHT = theme('light', 'Light', '#f1efea', '#141416', '#ff5a1f', '#e4e1da', '#b9cbd8', '#f6f2e8');
-export const DARK = theme('dark', 'Dark', '#0d0d0f', '#f4f2ed', '#ff5a1f', '#34343b', '#1d2230', '#8c93a6');
+export const LIGHT = theme('light', 'Light', '#f1efea', '#141416', '#ff5a1f', '#e4e1da');
+export const DARK = theme('dark', 'Dark', '#0d0d0f', '#f4f2ed', '#ff5a1f', '#34343b');
 
 export const BUILT_IN: Theme[] = [
   LIGHT,
   DARK,
-  theme('terminal', 'Terminal', '#04110a', '#7dffa8', '#d6ff3d', '#12301f', '#06241a', '#2f8f5b'),
-  theme('sunset', 'Sunset', '#2a1033', '#ffe9d6', '#ff6b5e', '#4a2158', '#3a1747', '#e8896a'),
-  theme('ocean', 'Ocean', '#062a3f', '#e6f7ff', '#35d6c9', '#0f4462', '#0a3a56', '#5fb0b7'),
-  theme('bubblegum', 'Bubblegum', '#ffe3ef', '#4a0d2e', '#ff3d8a', '#ffc2da', '#ffb7d3', '#fff5f9'),
-  theme('lime', 'Lime', '#d9ff43', '#16240a', '#1d5cff', '#c3ec2c', '#b6dd2a', '#f6ffd6'),
-  theme('mono', 'Mono', '#000000', '#ffffff', '#ffffff', '#222222', '#111111', '#777777'),
+  theme('terminal', 'Terminal', '#04110a', '#7dffa8', '#d6ff3d', '#12301f'),
+  theme('sunset', 'Sunset', '#2a1033', '#ffe9d6', '#ff6b5e', '#4a2158'),
+  theme('ocean', 'Ocean', '#062a3f', '#e6f7ff', '#35d6c9', '#0f4462'),
+  theme('bubblegum', 'Bubblegum', '#ffe3ef', '#4a0d2e', '#ff3d8a', '#ffc2da'),
+  theme('lime', 'Lime', '#d9ff43', '#16240a', '#1d5cff', '#c3ec2c'),
+  theme('mono', 'Mono', '#000000', '#ffffff', '#ffffff', '#222222'),
 ];
 
 export const isColor = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
