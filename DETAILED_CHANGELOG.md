@@ -2,6 +2,16 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.3.0 — 2026-12-11
+
+- All saved places are fetched in one request (Open-Meteo accepts a list of coordinates), only while the Places screen is open, every ten minutes. A place whose answer is unusable keeps its last numbers.
+- Saved places are checked when read; duplicates (places within about a kilometre) and anything past 12 are dropped.
+- The place you chose in earlier versions is added to the list on first launch, so nothing is lost.
+- "Use my location" rounds to two decimals (about 1 km) before saving, and the place is simply called "My location". Open-Meteo has no reverse lookup, so it is not named after a town.
+- The Mac app allows only the location permission, and only for its own page, and declares a location usage message. macOS's own location prompt and Electron's location lookup can still refuse; if so the app says so and points to search. This could not be tested without a signed build.
+- The globe is the same shader as Right on Time's world clock, loaded on demand. Its ocean and land colours come back as theme colours.
+- Globe tags are buttons; hidden ones (on the far side) cannot be clicked.
+
 ## 1.2.0 — 2026-12-11
 
 - One request now returns current conditions, 7 days of hourly data and daily summaries. The app keeps the 48 hours starting with the current hour (the hourly table starts at midnight, so earlier hours are dropped).

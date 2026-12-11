@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Hero } from './hero/Hero';
 import { HourlyView } from './hero/HourlyView';
 import { WeekView } from './hero/WeekView';
+import { PlacesView } from './places/PlacesView';
 import { PlaceSheet } from './hero/PlaceSheet';
 import { ACCENTS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
@@ -13,10 +14,11 @@ import { BUILT_IN, isDark, parseThemes, resolveTheme, textOn } from './theme/the
 import { HelpSheet } from './ui/HelpSheet';
 import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
-import { METRICS, parsePlace, type Metric } from './weather/model';
+import { MAX_PLACES, METRICS, parsePlace, parsePlaceList, samePlace, type Metric, type Place } from './weather/model';
+import { useOverviews } from './weather/useOverviews';
 import { useWeather } from './weather/useWeather';
 
-const MODES = ['Now', 'Hourly', 'Week'] as const;
+const MODES = ['Now', 'Hourly', 'Week', 'Places'] as const;
 type Mode = (typeof MODES)[number];
 
 export function App() {
@@ -25,6 +27,7 @@ export function App() {
   const [themes] = usePersisted('themes', parseThemes);
   const [help, setHelp] = useState(false);
   const [place, setPlace] = usePersisted('place', parsePlace);
+  const [saved, setSaved] = usePersisted('places', parsePlaceList);
   const [choosing, setChoosing] = useState(false);
   const [metric, setMetric] = usePersisted<Metric>('metric', (raw) => METRICS.find((m) => m === raw) ?? 'Temp');
   const [mode, setMode] = usePersisted<Mode>('mode', (raw) => MODES.find((m) => m === raw) ?? 'Now');
@@ -35,6 +38,26 @@ export function App() {
   const weather = 'saved' in state ? (state.saved?.weather ?? null) : null;
   // A different place starts again at now.
   useEffect(() => setHour(0), [place?.lat, place?.lon]);
+  const { byKey, failed, retry: retryOverviews } = useOverviews(saved, mode === 'Places');
+  // The place on screen is always one of the saved places (this also brings in a place chosen before v1.3.0).
+  useEffect(() => {
+    if (place && !saved.some((p) => samePlace(p, place)) && saved.length < MAX_PLACES) setSaved((list) => [...list, place]);
+  }, [place]);
+  const full = saved.length >= MAX_PLACES;
+  const addPlace = (p: Place) => {
+    const known = saved.find((q) => samePlace(q, p));
+    if (!known && full) return;
+    if (!known) setSaved((list) => [...list, p]);
+    setPlace(known ?? p);
+    setChoosing(false);
+    showMode('Now');
+  };
+  const removePlace = (p: Place) => {
+    const rest = saved.filter((q) => !samePlace(q, p));
+    setSaved(rest);
+    if (place && samePlace(place, p)) setPlace(rest[0] ?? null);
+    sounds.tap();
+  };
   // First launch: ask where before showing anything.
   const picking = choosing || !place;
 
@@ -99,7 +122,7 @@ export function App() {
     u: toggleUnit,
     t: nextTheme,
     m: toggleSound,
-    p: () => setChoosing(true),
+    p: () => showMode('Places'),
     k: toggleHours,
     n: () => showMode('Now'),
     h: () => showMode('Hourly'),
@@ -136,13 +159,29 @@ export function App() {
         </nav>
       </header>
       <div key={mode === 'Now' ? metric : mode} className="screen" style={{ '--from': from } as React.CSSProperties}>
+        {mode === 'Places' ? (
+        <PlacesView
+          places={saved}
+          current={place}
+          overviews={byKey}
+          failed={failed}
+          retry={retryOverviews}
+          settings={settings}
+          theme={theme}
+          color={color}
+          open={(p) => addPlace(p)}
+          remove={removePlace}
+          search={() => setChoosing(true)}
+          found={addPlace}
+        />
+        ) : (
         <main>
-          {mode === 'Now' && <Hero state={state} place={place} metric={metric} unit={settings.unit} retry={retry} choose={() => setChoosing(true)} />}
+          {mode === 'Now' && <Hero state={state} place={place} metric={metric} unit={settings.unit} retry={retry} choose={() => setChoosing(true)} showPlaces={() => goMode('Places')} />}
           {mode === 'Hourly' && weather && place && weather.hours.length > 0 && (
             <HourlyView weather={weather} place={place} metric={metric} hour={hour} setHour={setHour} settings={settings} color={color} body={theme.control} />
           )}
           {mode === 'Week' && weather && weather.days.length > 0 && <WeekView days={weather.days} unit={settings.unit} />}
-          {mode !== 'Now' && !(weather && (mode === 'Hourly' ? weather.hours.length : weather.days.length)) && (
+          {(mode === 'Hourly' || mode === 'Week') && !(weather && (mode === 'Hourly' ? weather.hours.length : weather.days.length)) && (
             <div className="stage">
               <p className="sub">{state.status === 'error' ? 'Could not load the forecast.' : 'Loading the forecast…'}</p>
               {state.status === 'error' && (
@@ -153,7 +192,8 @@ export function App() {
             </div>
           )}
         </main>
-        {mode !== 'Week' && (
+        )}
+        {(mode === 'Now' || mode === 'Hourly') && (
           <nav className="measures chrome" aria-label="Measure">
             {METRICS.map((name, i) => (
               <button key={name} className="text" aria-current={name === metric ? 'page' : undefined} title={`${name} (${i + 1})`} onClick={() => go(name)}>
@@ -177,10 +217,8 @@ export function App() {
       {picking && (
         <PlaceSheet
           place={place}
-          onPick={(p) => {
-            setPlace(p);
-            setChoosing(false);
-          }}
+          full={full}
+          onPick={addPlace}
           onClose={() => setChoosing(false)}
         />
       )}
