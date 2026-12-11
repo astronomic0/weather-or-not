@@ -1,4 +1,4 @@
-import { parsePlaces, parseWeather, type Place, type Weather } from './model';
+import { parseOverviews, parsePlaces, parseWeather, type Overview, type Place, type Weather } from './model';
 
 const FORECAST = 'https://api.open-meteo.com/v1/forecast';
 const GEOCODING = 'https://geocoding-api.open-meteo.com/v1/search';
@@ -27,4 +27,17 @@ export async function fetchWeather(place: Place, signal?: AbortSignal): Promise<
 export async function searchPlaces(query: string, signal?: AbortSignal): Promise<Place[]> {
   const params = new URLSearchParams({ name: query, count: '8', language: 'en', format: 'json' });
   return parsePlaces(await getJson(`${GEOCODING}?${params}`, signal));
+}
+
+export async function fetchOverviews(places: Place[], signal?: AbortSignal): Promise<(Overview | null)[]> {
+  if (places.length === 0) return [];
+  const params = new URLSearchParams({
+    latitude: places.map((p) => p.lat).join(','),
+    longitude: places.map((p) => p.lon).join(','),
+    current: 'temperature_2m,weather_code,is_day',
+    daily: 'temperature_2m_max,temperature_2m_min',
+    forecast_days: '1',
+    timezone: 'auto',
+  });
+  return parseOverviews(await getJson(`${FORECAST}?${params}`, signal), places.length);
 }

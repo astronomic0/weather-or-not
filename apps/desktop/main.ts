@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { app, BrowserWindow, ipcMain, Menu, screen } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, screen, session } from 'electron';
 import { usableBounds } from './bounds';
 import * as updater from './updater';
 
@@ -122,6 +122,8 @@ if (!app.requestSingleInstanceLock()) {
 
   void app.whenReady().then(() => {
     createMenu();
+    // Only location may be asked for, and only by the app's own page.
+    session.defaultSession.setPermissionRequestHandler((_, permission, allow) => allow(permission === 'geolocation'));
     createWindow();
     void updater.check();
     setInterval(() => void updater.check(), DAY);

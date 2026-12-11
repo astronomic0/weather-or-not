@@ -6,7 +6,7 @@ Press **?** (or click it at the bottom) for the shortcut list and what is new.
 
 ## Screens
 
-Click **Now**, **Hourly** or **Week** at the top, or press **N**, **H** or **W**.
+Click **Now**, **Hourly**, **Week** or **Places** at the top, or press **N**, **H**, **W** or **P**.
 
 Under the number on Now and Hourly, click **Temp**, **Feels like**, **Wind**, **Humidity**, **UV**, **Rain** or **Pressure**, or press **1** to **7**.
 
@@ -14,9 +14,22 @@ Under the number on Now and Hourly, click **Temp**, **Feels like**, **Wind**, **
 - **Hourly:** the next 48 hours. Turn the dial, scroll over it, use **←** and **→**, swipe, or click an hour in the strip. The giant number shows the chosen hour for the chosen measure.
 - **Week:** seven days with the low and high of each.
 
-## Choosing a place
+## Places
 
-On first launch, search for a city. Click the place name under the number (or press **P**) to change it. If the app cannot refresh, it keeps showing the last forecast and says how old it is; click that line to try again.
+On first launch, search for a city. After that, the **Places** screen holds up to 12 saved places.
+
+| To | Do this |
+|---|---|
+| Open a place | Click it in the grid or list, or click its tag on the globe |
+| Add a place | **+ Add a place**, or **A**, then search |
+| Add where you are | **Use my location** |
+| Remove a place | Hover it and click **×** |
+| Change the view | **Grid**, **List** or **Globe**, or **V** |
+| Spin the globe | Drag it. The lit half is where it is day |
+
+**Use my location** needs your device's permission and may not work in the Mac app; if it can't, it says so and you can search instead. Only the rounded coordinates are sent to the weather service.
+
+If the app cannot refresh, it keeps showing the last forecast and says how old it is; click that line to try again.
 
 ## Settings
 
