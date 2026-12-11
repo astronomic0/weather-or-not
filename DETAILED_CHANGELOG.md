@@ -2,6 +2,11 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.2.1 — 2026-12-11
+
+- The hour strip scrolled the chosen hour into view with an effect written as an arrow expression. The Mac app's current Chromium returns a promise from `scrollIntoView`, so React took that promise for a cleanup function and threw "is not a function" when the Hourly screen closed, which removed the whole page. The effect now has a body that returns nothing. Two other one-line effects (the dial's colours and resetting the hour) got the same treatment so they cannot do the same later.
+- Found by running the built app against a copy of the saved state and watching its console while switching screens.
+
 ## 1.2.0 — 2026-12-11
 
 - One request now returns current conditions, 7 days of hourly data and daily summaries. The app keeps the 48 hours starting with the current hour (the hourly table starts at midnight, so earlier hours are dropped).

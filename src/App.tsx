@@ -34,7 +34,9 @@ export function App() {
   const { state, retry } = useWeather(place);
   const weather = 'saved' in state ? (state.saved?.weather ?? null) : null;
   // A different place starts again at now.
-  useEffect(() => setHour(0), [place?.lat, place?.lon]);
+  useEffect(() => {
+    setHour(0);
+  }, [place?.lat, place?.lon]);
   // First launch: ask where before showing anything.
   const picking = choosing || !place;
 

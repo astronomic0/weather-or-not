@@ -21,6 +21,12 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.2.1 — 2026-12-11
+
+### Fixed
+
+- **Blank window in the Mac app.** Leaving the Hourly screen could empty the whole window. Switching screens is safe again.
+
 ## 1.2.0 — 2026-12-11
 
 ### Added

@@ -21,7 +21,10 @@ export function HourlyView({ weather, place, metric, hour, setHour, settings, co
   const selected = useRef<HTMLButtonElement>(null);
 
   // Keep the chosen hour in view as the dial turns.
-  useEffect(() => selected.current?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }), [at]);
+  // Braces matter: new browsers return a promise from scrollIntoView, and React reads a returned value as a cleanup function.
+  useEffect(() => {
+    selected.current?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [at]);
 
   return (
     <div className="stage">

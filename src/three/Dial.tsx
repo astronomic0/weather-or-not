@@ -84,7 +84,9 @@ export function Dial({ label, count, value, valueText, color, body, onTurn }: Pr
     };
   }, [step]);
 
-  useEffect(() => view.current?.paint(color, body), [color, body]);
+  useEffect(() => {
+    view.current?.paint(color, body);
+  }, [color, body]);
 
   // Follow changes made elsewhere, taking the short way round.
   useEffect(() => {
