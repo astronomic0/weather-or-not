@@ -3,6 +3,7 @@ import { Hero } from './hero/Hero';
 import { HourlyView } from './hero/HourlyView';
 import { WeekView } from './hero/WeekView';
 import { PlacesView } from './places/PlacesView';
+import { RadarView } from './radar/RadarView';
 import { PlaceSheet } from './hero/PlaceSheet';
 import { ACCENTS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
@@ -18,7 +19,7 @@ import { MAX_PLACES, METRICS, parsePlace, parsePlaceList, samePlace, type Metric
 import { useOverviews } from './weather/useOverviews';
 import { useWeather } from './weather/useWeather';
 
-const MODES = ['Now', 'Hourly', 'Week', 'Places'] as const;
+const MODES = ['Now', 'Hourly', 'Week', 'Places', 'Radar'] as const;
 type Mode = (typeof MODES)[number];
 
 export function App() {
@@ -125,6 +126,7 @@ export function App() {
     t: nextTheme,
     m: toggleSound,
     p: () => showMode('Places'),
+    r: () => showMode('Radar'),
     k: toggleHours,
     n: () => showMode('Now'),
     h: () => showMode('Hourly'),
@@ -176,6 +178,16 @@ export function App() {
           search={() => setChoosing(true)}
           found={addPlace}
         />
+        ) : mode === 'Radar' ? (
+          <main className="full">
+            {place ? (
+              <RadarView place={place} places={saved} dark={isDark(theme.bg)} hour12={settings.hour12} />
+            ) : (
+              <div className="stage">
+                <p className="sub">Choose a place first.</p>
+              </div>
+            )}
+          </main>
         ) : (
         <main>
           {mode === 'Now' && <Hero state={state} place={place} metric={metric} unit={settings.unit} retry={retry} choose={() => setChoosing(true)} showPlaces={() => goMode('Places')} />}

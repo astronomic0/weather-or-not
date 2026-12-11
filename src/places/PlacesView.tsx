@@ -57,7 +57,7 @@ export function PlacesView({ places, current, overviews, failed, retry, settings
   return (
     <>
       <main>
-        <div className="stage places">
+        <div className="stage overview">
           <div className="chips" role="group" aria-label="View">
             {VIEWS.map((v) => (
               <button key={v} className={v === view ? 'chip active' : 'chip'} onClick={() => setView(v)} title="V">

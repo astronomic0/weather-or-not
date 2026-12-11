@@ -12,3 +12,5 @@ license.
 | Workbox (web app) | MIT |
 
 Weather data from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) from v1.1.0.
+
+Radar pictures from [RainViewer](https://www.rainviewer.com/). Map pictures: Esri, HERE, Garmin, © OpenStreetMap contributors (Esri's Canvas maps). Both are shown with their credit on the Radar screen.

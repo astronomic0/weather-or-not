@@ -6,13 +6,27 @@ Press **?** (or click it at the bottom) for the shortcut list and what is new.
 
 ## Screens
 
-Click **Now**, **Hourly**, **Week** or **Places** at the top, or press **N**, **H**, **W** or **P**.
+Click **Now**, **Hourly**, **Week**, **Places** or **Radar** at the top, or press **N**, **H**, **W**, **P** or **R**.
 
 Under the number on Now and Hourly, click **Temp**, **Feels like**, **Wind**, **Humidity**, **UV**, **Rain** or **Pressure**, or press **1** to **7**.
 
 - **Now:** current conditions. Swipe sideways with two fingers, or use **←** and **→**, to change measure.
 - **Hourly:** the next 48 hours. Turn the dial, scroll over it, use **←** and **→**, swipe, or click an hour in the strip. The giant number shows the chosen hour for the chosen measure.
 - **Week:** seven days with the low and high of each.
+
+## Radar
+
+A rain map centred on your current place. Your saved places are marked on it, and the current one is orange.
+
+| To | Do this |
+|---|---|
+| Watch the last two hours | **Play**, or **Space** |
+| Look at one moment | Drag the slider, or step with **,** and **.** |
+| Pan | Drag the map |
+| Zoom | Scroll, **+** and **−**, or the buttons |
+| Come back to your place | **◎**, or **C** |
+
+Blue is light rain and yellow to red is heavy. The radar is blurry when zoomed in close, because that is as sharp as the service gets. In the Mac app, and on the web, this screen needs a connection.
 
 ## Places
 

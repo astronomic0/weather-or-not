@@ -21,6 +21,18 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.4.0 — 2026-12-11
+
+### Added
+
+- **Radar screen.** Press R or click Radar for a rain map centred on your place, with all your saved places marked on it.
+- **Play-back.** Press Play (or Space) to watch the last two hours of rain, or drag the slider to a moment. **,** and **.** step one picture at a time.
+- **Pan and zoom.** Drag the map, scroll or press + and −. **C** (or ◎) brings it back to your place.
+
+### Changed
+
+- **Screen names at the top** now include Radar.
+
 ## 1.3.0 — 2026-12-11
 
 ### Added

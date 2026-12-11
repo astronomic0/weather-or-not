@@ -2,6 +2,16 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.4.0 — 2026-12-11
+
+- The map is a small tile viewer written for this app (Web Mercator maths, drag, scroll and button zoom) rather than a map library, so it adds no dependency. Whole-number zoom from 3 to 9.
+- Radar pictures come from RainViewer: the last 13 pictures, ten minutes apart. Its tiles stop at zoom 7, so closer views stretch coarser tiles. The radar layer also uses one zoom level coarser than the map, which is a quarter of the downloads and looks the same, since radar is soft.
+- The free radar service answers "429" when asked for too much too fast. An early version fetched every picture for every view and hit that straight away. Now only the picture on screen is fetched. Pressing Play fetches the rest, three at a time. Tiles are cached by the browser, so seeing a picture again costs nothing.
+- While playing, the previous picture stays underneath for 0.4 s, so a picture that is still loading never flashes empty.
+- The map background is Esri's grey canvas (light or dark to match the theme) with its place-name layer drawn above the rain. CARTO's free tiles were tried first and now stamp "API key required" across the map, so they were dropped.
+- The picture list is checked: the host must be a rainviewer.com address and each path a plain radar id. It refreshes every five minutes while the screen is open.
+- Fixed in passing: the Places screen reused a class name from the search sheet, which stacked its view buttons and collapsed the globe.
+
 ## 1.3.0 — 2026-12-11
 
 - All saved places are fetched in one request (Open-Meteo accepts a list of coordinates), only while the Places screen is open, every ten minutes. A place whose answer is unusable keeps its last numbers.

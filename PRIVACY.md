@@ -7,6 +7,10 @@ Open-Meteo receives those coordinates and your IP address. If you press
 "Use my location", your device's location (rounded to about a kilometre) is
 used the same way. Saved places stay on your device.
 
+On the Radar screen, map pictures come from Esri and rain pictures from
+RainViewer. They can see your IP address and which part of the map you are
+looking at.
+
 It contacts GitHub to check for and download updates, and the web version is
 hosted on GitHub Pages. GitHub can see your IP address when that happens, as
 described in GitHub's privacy statement.

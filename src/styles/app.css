@@ -16,7 +16,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 header { height: 48px; flex: none; display: flex; justify-content: center; align-items: center; -webkit-app-region: drag; }
 .tabs, .measures { display: flex; gap: 2px; flex-wrap: nowrap; -webkit-app-region: no-drag; }
 .tabs [aria-current], .measures [aria-current] { opacity: 1; background: color-mix(in srgb, var(--ink) 10%, transparent); }
-@media (max-width: 640px) { .measures { gap: 0; } .measures .text { padding: 5px 5px; font-size: 11.5px; } .tabs { gap: 0; } .tabs .text { padding: 5px 5px; font-size: 11.5px; } }
+@media (max-width: 640px) { .tabs .text { padding: 5px 4px; } .measures { gap: 0; } .measures .text { padding: 5px 5px; font-size: 11.5px; } .tabs { gap: 0; } .tabs .text { padding: 5px 5px; font-size: 11.5px; } }
 .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: arrive 0.32s cubic-bezier(0.2, 0.9, 0.3, 1); }
 @keyframes arrive { from { opacity: 0; transform: translateX(calc(var(--from, 1) * 34px)); } }
 main { flex: 1; min-height: 0; display: grid; place-items: center; }
@@ -102,8 +102,8 @@ figcaption { opacity: 0.55; }
 
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .chip.active { background: var(--accent); color: var(--on-accent); }
-.places { gap: 12px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; width: min(900px, 94%); min-height: 0; overflow-y: auto; margin-block: auto; }
+.overview { height: 100%; gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 200px)); justify-content: center; gap: 10px; width: min(900px, 94%); min-height: 0; overflow-y: auto; margin-block: auto; }
 .tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: 22px; background: color-mix(in srgb, var(--ink) 6%, transparent); cursor: pointer; text-align: center; transition: transform 0.12s; }
 .tile:hover { transform: translateY(-2px); }
 .tile[aria-current] { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -126,3 +126,23 @@ figcaption { opacity: 0.55; }
 .here { align-self: flex-start; }
 .places button:disabled { opacity: 0.4; cursor: default; }
 .note { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 20px; text-align: center; font-size: 13px; text-decoration: none; opacity: 1; }
+
+.full { display: block; position: relative; overflow: hidden; }
+.radar { position: absolute; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--ink) 8%, var(--bg)); cursor: grab; touch-action: none; user-select: none; }
+.radar:active { cursor: grabbing; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.tile-img { position: absolute; display: block; max-width: none; pointer-events: none; }
+.layer.rain { opacity: 0.8; }
+.dot { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 6px; pointer-events: none; }
+.dot i { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.dot b { margin-top: -6px; padding: 1px 7px; border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 11px; font-weight: 600; white-space: nowrap; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent); }
+.here-dot i { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--accent); }
+.zoom { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; }
+.zoom .pill { width: 38px; height: 38px; padding: 0; font-size: 20px; font-weight: 700; box-shadow: 0 2px 10px #0004; }
+.zoom .pill:disabled { opacity: 0.4; cursor: default; }
+.player { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: min(560px, 92%); padding: 8px 12px; border-radius: 999px; background: var(--bg); color: var(--ink); box-shadow: 0 4px 18px #0005, 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); cursor: default; }
+.player input[type='range'] { flex: 1; min-width: 60px; accent-color: var(--accent); }
+.stamp { font-size: 12px; opacity: 0.8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.player .stamp:last-child { opacity: 0.6; }
+.credit { position: absolute; left: 8px; bottom: 6px; font-size: 10px; opacity: 0.65; color: var(--ink); background: color-mix(in srgb, var(--bg) 70%, transparent); padding: 1px 6px; border-radius: 6px; pointer-events: none; }
+@media (max-width: 640px) { .player { flex-wrap: wrap; border-radius: 24px; justify-content: center; } }

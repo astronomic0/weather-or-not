@@ -15,7 +15,7 @@ A minimal, tactile weather app for Mac, with a web version. Public repo at `astr
 
 - **Open-Meteo** for forecast, air quality, pollen, and city search. Free, no API key, no account.
 - Responses cached on the device so the app opens instantly and works offline with the last data, clearly marked as stale.
-- Radar tiles from a free precipitation tile source (to be picked in v1.4.0; RainViewer is the candidate).
+- Radar pictures from RainViewer (free, no key, last two hours), on Esri's grey canvas map. Both can see your IP address and the area you view.
 - Location comes from search or, if you allow it, your device. Nothing is sent anywhere except coordinates to the weather service.
 
 ## Releases
@@ -73,5 +73,5 @@ Source folders mirror the clock app: `src/hero`, `src/forecast`, `src/places`, `
 - **Self-updating without signing is the riskiest part.** I'll test it locally before v1.0.0 ships. If it fails, the button will open the download page instead.
 - **Alerts need the app running.** Closing the window is fine; quitting is not. Web alerts only fire while the page is open.
 - **Forecasts are estimates.** Open-Meteo is model data, not an official warning service, so severe weather alerts are a convenience, not a safety system.
-- **Radar coverage varies** by region and the free source may limit zoom or history.
+- **Radar coverage varies** by region. The free source shows only the last two hours, stops at a fairly coarse zoom, and limits how fast pictures can be fetched.
 - **Web and Mac don't sync** settings or saved places with each other.
