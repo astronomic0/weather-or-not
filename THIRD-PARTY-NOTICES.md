@@ -1,0 +1,12 @@
+# Third-party notices
+
+Weather or Not includes these open-source components. Each keeps its own
+license.
+
+| Component | License |
+|---|---|
+| Electron (Mac app) | MIT; bundled Chromium and Node.js notices ship inside the app |
+| React and React DOM | MIT |
+| Workbox (web app) | MIT |
+
+Weather data from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) from v1.1.0.
