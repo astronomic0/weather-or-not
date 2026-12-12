@@ -41,3 +41,25 @@ describe('looks and backup', () => {
     expect(JSON.parse(value)).toEqual([]);
   });
 });
+
+describe('screensaver and menu bar', () => {
+  it('repairs saver settings', async () => {
+    const { parseSaver, spread } = await import('../src/saver/model');
+    expect(parseSaver(null)).toEqual({ face: 'Sky', after: 0 });
+    expect(parseSaver({ face: 'Week', after: 5 })).toEqual({ face: 'Week', after: 5 });
+    expect(parseSaver({ face: 'x', after: 7 })).toEqual({ face: 'Sky', after: 0 });
+    expect(spread(3, 1)).toBe(spread(3, 1));
+    expect(spread(3, 1)).toBeGreaterThanOrEqual(0);
+    expect(spread(3, 1)).toBeLessThan(1);
+  });
+  it('builds the menu bar text in the chosen unit', async () => {
+    const { menuBarState } = await import('../src/useMenuBar');
+    const day = { date: '2026-12-11', code: 0, high: 25, low: 10, rain: 0, uv: 0 };
+    const w = { time: 't', temp: 21.6, feels: 20, humidity: 1, wind: 1, windFrom: 0, pressure: 1000, code: 0, isDay: true, uv: 0, rain: 0, offset: 0, hours: [], days: [day] };
+    const place = { name: 'Orlando', region: '', lat: 1, lon: 1 };
+    expect(menuBarState(w, place, 'C', true)).toEqual({ title: '22°', lines: ['Orlando', 'Sunny, feels like 20°', 'High 25°, low 10°'] });
+    expect(menuBarState(w, place, 'F', true).title).toBe('71°');
+    expect(menuBarState(w, place, 'F', false)).toEqual({ title: '', lines: [] });
+    expect(menuBarState(null, place, 'C', true).title).toBe('');
+  });
+});

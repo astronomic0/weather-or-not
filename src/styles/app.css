@@ -204,3 +204,35 @@ input[type='checkbox'] { accent-color: var(--accent); }
 .moon-dark { fill: color-mix(in srgb, var(--ink) 16%, transparent); }
 .moon-lit { fill: var(--ink); }
 .moon-card { min-width: 220px; }
+
+/* Screensaver */
+.saver { position: fixed; inset: 0; z-index: 3; display: flex; background: var(--bg); cursor: none; container-type: size; -webkit-app-region: no-drag; animation: arrive 0.6s ease; }
+.drift, .sky-face { flex: 1; display: grid; place-items: center; overflow: hidden; position: relative; }
+.drift { animation: drift-x 47s ease-in-out infinite alternate; }
+.drift > div, .sky-face > div:not(.scene) { text-align: center; position: relative; }
+.drift > div { animation: drift-y 31s ease-in-out infinite alternate; }
+.drift strong, .sky-face strong { display: block; font-size: min(30cqw, 50cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.drift span, .sky-face span { font-size: min(4cqw, 8cqh); opacity: 0.7; }
+@keyframes drift-x { from { transform: translateX(-6cqw); } to { transform: translateX(6cqw); } }
+@keyframes drift-y { from { transform: translateY(-6cqh); } to { transform: translateY(6cqh); } }
+.scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scene i { position: absolute; display: block; }
+.scene.rain i, .scene.storm i { width: 2px; height: 5cqh; background: linear-gradient(transparent, var(--ink)); opacity: 0.35; top: -10cqh !important; animation: fall linear infinite; }
+.scene.snow i { width: calc(1.2cqmin * var(--s)); height: calc(1.2cqmin * var(--s)); border-radius: 50%; background: var(--ink); opacity: 0.6; top: -5cqh !important; animation: flake linear infinite; }
+.scene.night i { width: calc(0.5cqmin * var(--s) + 2px); height: calc(0.5cqmin * var(--s) + 2px); border-radius: 50%; background: var(--ink); animation: twinkle ease-in-out infinite alternate; }
+.scene.cloud i, .scene.fog i { width: 40cqmin; height: 14cqmin; border-radius: 99px; background: var(--ink); opacity: 0.07; left: -45cqmin !important; animation: pass linear infinite; animation-duration: 40s !important; }
+.scene.clear .glow { left: 50%; top: 45%; width: 90cqmin; height: 90cqmin; translate: -50% -50%; border-radius: 50%; background: radial-gradient(#ffb04a66, transparent 65%); animation: breathe 9s ease-in-out infinite alternate; }
+.scene.storm::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; animation: flash 11s infinite; }
+@keyframes fall { to { transform: translateY(125cqh); } }
+@keyframes flake { to { transform: translate(6cqw, 110cqh); } }
+@keyframes twinkle { from { opacity: 0.1; } to { opacity: 0.8; } }
+@keyframes pass { to { transform: translateX(190cqw); } }
+@keyframes breathe { to { scale: 1.12; opacity: 0.8; } }
+@keyframes flash { 0%, 93%, 97%, 100% { opacity: 0; } 94% { opacity: 0.16; } 95% { opacity: 0.02; } 96% { opacity: 0.12; } }
+.saver-week { margin: auto; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2cqw; width: 92%; text-align: center; }
+.saver-week li { display: flex; flex-direction: column; align-items: center; gap: 1.5cqh; font-size: min(2.2cqw, 4cqh); }
+.saver-week strong { font-size: min(5cqw, 10cqh); font-weight: 800; font-variant-numeric: tabular-nums; }
+.saver-week span { opacity: 0.65; }
+.saver-week .what { font-size: 0.8em; }
+@media (prefers-reduced-motion: reduce) { .drift, .drift > div, .scene i, .scene::after { animation: none !important; } }
+.dial-wait { width: 112px; height: 112px; }

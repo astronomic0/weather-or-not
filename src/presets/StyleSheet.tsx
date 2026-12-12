@@ -3,6 +3,7 @@ import { PACKS, type Settings } from '../lib/settings';
 import { sounds } from '../lib/sound';
 import { BUILT_IN, COLOR_NAMES, contrast, type Theme } from '../theme/themes';
 import { makeBackup, readBackup } from './backup';
+import { FACES, WAITS, type SaverConfig } from '../saver/model';
 import { MAX_LOOKS, nextId, pickLook, type Look } from './model';
 
 const TITLE = { mechanical: 'Mechanical', arcade: 'Arcade', soft: 'Soft' };
@@ -14,12 +15,15 @@ interface Props {
   theme: Theme;
   themes: Theme[];
   setThemes: (change: (list: Theme[]) => Theme[]) => void;
+  saver: SaverConfig;
+  setSaver: (change: (s: SaverConfig) => SaverConfig) => void;
+  startSaver: () => void;
   looks: Look[];
   setLooks: (change: (list: Look[]) => Look[]) => void;
   onClose: () => void;
 }
 
-export function StyleSheet({ settings, update, theme, themes, setThemes, looks, setLooks, onClose }: Props) {
+export function StyleSheet({ settings, update, theme, themes, setThemes, saver, setSaver, startSaver, looks, setLooks, onClose }: Props) {
   const [lookName, setLookName] = useState('');
   const [message, setMessage] = useState('');
   const file = useRef<HTMLInputElement>(null);
@@ -134,6 +138,25 @@ export function StyleSheet({ settings, update, theme, themes, setThemes, looks, 
           )}
           {chip(settings.sound, 'Clicks', () => update((s) => ({ sound: !s.sound })))}
         </div>
+
+        <h3>Screensaver</h3>
+        <div className="chips left">
+          {FACES.map((f) => chip(saver.face === f, f, () => setSaver((s) => ({ ...s, face: f }))))}
+        </div>
+        <div className="chips left">
+          {WAITS.map((w) => chip(saver.after === w, w === 0 ? 'Never start by itself' : `After ${w} min`, () => setSaver((s) => ({ ...s, after: w }))))}
+          {chip(false, 'Start now', () => {
+            onClose();
+            startSaver();
+          })}
+        </div>
+        <p className="sub">Drift moves the temperature slowly around, Sky plays the weather behind it, Week shows seven days. Any key or click ends it. It starts by itself only from the Now screen.</p>
+        {window.desktop && (
+          <>
+            <h3>Menu bar</h3>
+            <div className="chips left">{chip(settings.menuBar, 'Temperature in the menu bar', () => update((s) => ({ menuBar: !s.menuBar })))}</div>
+          </>
+        )}
 
         <h3>My looks</h3>
         <p className="sub">A look saves the theme, tint, sounds, units and time format together.</p>

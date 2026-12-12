@@ -63,6 +63,18 @@ function png(size, paint = sample) {
   ]);
 }
 
+/** A plain cloud for the menu bar. Black on clear; macOS recolours it to fit the bar. */
+function glyph(x, y) {
+  const cloud =
+    Math.hypot(x - 340, y - 600) < 170 ||
+    Math.hypot(x - 520, y - 520) < 210 ||
+    Math.hypot(x - 700, y - 610) < 160 ||
+    (x > 340 && x < 700 && y > 560 && y < 770);
+  return cloud ? [0, 0, 0] : null;
+}
+writeFileSync('public/trayTemplate.png', png(18, glyph));
+writeFileSync('public/trayTemplate@2x.png', png(36, glyph));
+
 for (const [name, size] of [['icon-1024', 1024], ['icon-512', 512], ['icon-192', 192], ['apple-touch-icon', 180]]) {
   writeFileSync(`public/${name}.png`, png(size));
 }

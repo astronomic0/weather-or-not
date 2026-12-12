@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.9.0 — 2026-12-11
+
+- The menu bar item is an Electron `Tray` with a template cloud icon (drawn by `scripts/make-icons.mjs`, copied next to the main script at build, as in Right on Time). The page works out the text (`menuBarState`) and sends it over one IPC channel; the main process checks the payload (a string up to 12 characters and up to five short strings) before using it and only rebuilds the menu when the content changes. The temperature updates whenever the forecast does, which is every ten minutes while the app runs, including with the window closed, but not after ⌘Q. Showing it is a setting (`menuBar`, on by default) and the toggle appears only in the Mac app.
+- Screensaver faces share the clock app's cover mechanism: it covers the window, asks for fullscreen where allowed, and ends on a key, a click or a mouse move of more than 40 px, swallowing that input. The Sky scene is plain CSS: particles placed by a repeatable pseudo-random function, so the scene looks the same each time, animated with transforms only. Reduced-motion settings stop the animation. Automatic start uses the same idle timer as the clock app and only fires on the Now screen with no panel open.
+- The 3D dial is now a lazy chunk. Three.js (about 530 KB) used to be part of the main script; the main script is now about 297 KB (from 830 KB) and the three-using screens load on demand. The service worker still precaches every chunk, so the dial works offline.
+- Not done: moon times, and a menu-bar-only mode with no Dock icon. Both would be their own change.
+
 ## 1.8.0 — 2026-12-11
 
 - Sunrise and sunset come from the forecast request (two more daily fields, no new service). Open-Meteo gives them as local wall-clock text, so the forecast now also keeps the place's UTC offset (`utc_offset_seconds`) to turn them into real moments. Copies saved by older versions have no offset, so they are discarded once and the next fetch replaces them.

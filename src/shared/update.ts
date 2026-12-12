@@ -15,4 +15,6 @@ export interface DesktopBridge {
   applyUpdate(): Promise<void>;
   /** Shows a macOS notification. Clicking it brings the window back. */
   notify(title: string, body: string): void;
+  /** Shows the temperature in the Mac menu bar. */
+  setTray(state: import('./tray').TrayState): void;
 }

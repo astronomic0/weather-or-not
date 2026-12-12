@@ -102,6 +102,20 @@ Open it with **Style** or the comma key.
 - **My looks.** Type a name and **Save look** to keep the theme, tint, sounds, units and 12/24 hour together (up to 12). Click one to switch, **×** to delete it.
 - **Backup.** **Export to a file** saves settings, themes, looks, alerts and saved places. **Import a file** replaces them with the file's contents and reloads the app. Forecasts are not included; they reload by themselves.
 
+## Screensaver
+
+Press **Z** or open **Style** → Screensaver and choose **Start now**. Faces:
+
+- **Sky.** The weather behind a giant temperature: rain, snow, stars at night, clouds, a warm glow when sunny, lightning in storms.
+- **Drift.** The temperature and conditions drifting slowly around the screen.
+- **Week.** Seven days at a glance.
+
+It can also start by itself after 2, 5 or 10 minutes without input on the Now screen. Any key or click ends it. If your system is set to reduce motion, the animation stops.
+
+## Menu bar temperature
+
+In the Mac app the current temperature sits in the menu bar. Click it for the place, conditions, feels-like and today's high and low, or to open or quit the app. It uses your °C or °F choice and refreshes every ten minutes while the app is running (closing the window is fine; ⌘Q stops it). Turn it off in **Style** → Menu bar.
+
 ## Updating
 
 The Mac app checks for updates on launch and daily, and installs one only when you click the button. The web app shows a reload button when a new version is ready.

@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import type { Settings } from '../lib/settings';
-import { Dial } from '../three/Dial';
+// The 3D dial pulls in Three.js, so it loads only when this screen opens.
+const Dial = lazy(() => import('../three/Dial').then((m) => ({ default: m.Dial })));
 import { Control } from '../ui/Control';
 import { hourDay, hourLabel, reading, type Metric, type Place, type Weather } from '../weather/model';
 import { Big, placeName } from './Hero';
@@ -46,6 +47,7 @@ export function HourlyView({ weather, place, metric, hour, setHour, settings, co
       </ol>
       <div className="controls chrome">
         <Control caption="Hour">
+          <Suspense fallback={<div className="dial-wait" />}>
           <Dial
             label="Hour"
             count={Math.max(2, hours.length)}
@@ -55,6 +57,7 @@ export function HourlyView({ weather, place, metric, hour, setHour, settings, co
             body={body}
             onTurn={(steps) => setHour(Math.max(0, Math.min(hours.length - 1, at + steps)))}
           />
+          </Suspense>
         </Control>
       </div>
     </div>

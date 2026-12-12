@@ -9,6 +9,10 @@ import { HourlyView } from './hero/HourlyView';
 import { WeekView } from './hero/WeekView';
 import { PlacesView } from './places/PlacesView';
 import { RadarView } from './radar/RadarView';
+import { Saver } from './saver/Saver';
+import { parseSaver } from './saver/model';
+import { useIdle } from './lib/useIdle';
+import { useMenuBar } from './useMenuBar';
 import { SkyView } from './sky/SkyView';
 import { PlaceSheet } from './hero/PlaceSheet';
 import { parseLooks } from './presets/model';
@@ -37,6 +41,9 @@ export function App() {
   const [themes, setThemes] = usePersisted('themes', parseThemes);
   const [looks, setLooks] = usePersisted('looks', parseLooks);
   const [styleOpen, setStyleOpen] = useState(false);
+  const [saver, setSaver] = usePersisted('saver', parseSaver);
+  const [saving, setSaving] = useState(false);
+  const away = useIdle(Math.max(1, saver.after) * 60_000);
   const [help, setHelp] = useState(false);
   const [alertsOpen, setAlertsOpen] = useState(false);
   const [alerts, setAlerts] = usePersisted('alerts', parseAlerts);
@@ -60,7 +67,17 @@ export function App() {
     if (place && !saved.some((p) => samePlace(p, place)) && saved.length < MAX_PLACES) setSaved((list) => [...list, place]);
   }, [place]);
   const { state: airState, retry: retryAir } = useAir(place, mode === 'Air');
+  useMenuBar(weather, place, settings.unit, settings.menuBar);
   useAlerts(place, alerts, settings.unit, settings.hour12);
+  // Starts by itself only on the Now screen with nothing else open.
+  useEffect(() => {
+    if (away && saver.after && mode === 'Now' && !styleOpen && !alertsOpen && !help && !choosing) setSaving(true);
+  }, [away]);
+  const startSaver = () => {
+    setSaving(true);
+    // Not available everywhere; covering the window is enough there.
+    void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
   const full = saved.length >= MAX_PLACES;
   const addPlace = (p: Place) => {
     const known = saved.find((q) => samePlace(q, p));
@@ -148,6 +165,7 @@ export function App() {
     k: toggleHours,
     b: () => setAlertsOpen(true),
     ',': () => setStyleOpen(true),
+    z: startSaver,
     n: () => showMode('Now'),
     h: () => showMode('Hourly'),
     w: () => showMode('Week'),
@@ -282,8 +300,9 @@ export function App() {
         <AlertsSheet settings={alerts} change={(patch) => setAlerts((a) => ({ ...a, ...patch }))} placeName={place?.name ?? null} onClose={() => setAlertsOpen(false)} />
       )}
       {styleOpen && (
-        <StyleSheet settings={settings} update={update} theme={base} themes={themes} setThemes={setThemes} looks={looks} setLooks={setLooks} onClose={() => setStyleOpen(false)} />
+        <StyleSheet settings={settings} update={update} theme={base} themes={themes} setThemes={setThemes} saver={saver} setSaver={setSaver} startSaver={startSaver} looks={looks} setLooks={setLooks} onClose={() => setStyleOpen(false)} />
       )}
+      {saving && <Saver face={saver.face} weather={weather} place={place} unit={settings.unit} onClose={() => setSaving(false)} />}
       {help && <HelpSheet onClose={() => setHelp(false)} />}
     </div>
   );

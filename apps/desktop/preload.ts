@@ -10,6 +10,7 @@ const bridge: DesktopBridge = {
   },
   checkForUpdates: () => ipcRenderer.invoke('update:check'),
   applyUpdate: () => ipcRenderer.invoke('update:apply'),
+  setTray: (state) => ipcRenderer.send('tray:set', state),
   notify: (title, body) => ipcRenderer.send('notify', title, body),
 };
 

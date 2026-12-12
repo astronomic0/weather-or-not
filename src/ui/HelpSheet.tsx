@@ -15,6 +15,7 @@ const SHORTCUTS: [keys: string, does: string][] = [
   ['B', 'Alerts and notifications'],
   ['U', '°C or °F'],
   ['K', '12 or 24 hour'],
+  ['Z', 'Start the screensaver'],
   [',', 'Style: themes, sounds, looks, backup'],
   ['T', 'Next theme'],
   ['M', 'Clicks on or off'],

@@ -2,6 +2,7 @@ import { parseAlerts } from '../alerts/rules';
 import { parseSettings } from '../lib/settings';
 import { parseThemes } from '../theme/themes';
 import { parsePlace, parsePlaceList } from '../weather/model';
+import { parseSaver } from '../saver/model';
 import { parseLooks } from './model';
 
 const PREFIX = 'weather-or-not.';
@@ -12,6 +13,7 @@ const SECTIONS: Record<string, (raw: unknown) => unknown> = {
   themes: parseThemes,
   looks: parseLooks,
   alerts: parseAlerts,
+  saver: parseSaver,
   places: parsePlaceList,
   place: parsePlace,
 };

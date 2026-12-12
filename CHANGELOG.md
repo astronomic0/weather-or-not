@@ -21,6 +21,19 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.9.0 — 2026-12-11
+
+### Added
+
+- **Menu bar temperature (Mac app).** The current temperature sits in the menu bar beside a small cloud, and follows your °C or °F choice. Click it for the place, conditions, feels-like, and today's high and low. Turn it off in Style.
+- **Screensaver.** Press Z, or use Style, for a full-screen face. **Sky** plays the weather behind a giant temperature: rain, snow, stars at night, drifting clouds, a warm glow in the sun, lightning in storms. **Drift** moves the temperature slowly around the screen. **Week** shows seven days.
+- **Start by itself.** Choose Never, or after 2, 5 or 10 minutes without input on the Now screen. Any key or click ends it.
+- Your screensaver choices are included in backups.
+
+### Changed
+
+- The app opens faster: the 3D dial now loads only when you open the Hourly screen, so the main download is about a third of what it was.
+
 ## 1.8.0 — 2026-12-11
 
 ### Added
