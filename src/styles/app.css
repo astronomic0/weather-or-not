@@ -146,3 +146,14 @@ figcaption { opacity: 0.55; }
 .player .stamp:last-child { opacity: 0.6; }
 .credit { position: absolute; left: 8px; bottom: 6px; font-size: 10px; opacity: 0.65; color: var(--ink); background: color-mix(in srgb, var(--bg) 70%, transparent); padding: 1px 6px; border-radius: 6px; pointer-events: none; }
 @media (max-width: 640px) { .player { flex-wrap: wrap; border-radius: 24px; justify-content: center; } }
+
+.rows { display: flex; flex-direction: column; gap: 4px; }
+.rows > label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-radius: 14px; cursor: pointer; }
+.rows > label:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.rows input[type='checkbox'] { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.rows span strong, .rows span em { display: block; }
+.rows span em { font-style: normal; font-size: 12px; opacity: 0.6; }
+.times { display: flex; flex-wrap: wrap; gap: 14px; padding: 0 6px 6px 36px; font-size: 13px; }
+.times label { display: flex; align-items: center; gap: 8px; }
+.times .name { padding: 6px 12px; }
+input[type='checkbox'] { accent-color: var(--accent); }

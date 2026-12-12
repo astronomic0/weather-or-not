@@ -2,6 +2,16 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.5.0 — 2026-12-11
+
+- Alerts have their own forecast fetch for the current place, every 15 minutes, and look at the result every 30 seconds. They do not depend on the screens, so they keep running with the window hidden. They stop when the app is quit or the web page is closed.
+- Rain soon fires when the current hour is not already likely or rainy and a later hour in the next three has at least a 60% chance. Rough weather looks twelve hours ahead for thunderstorm, heavy rain or snow, freezing rain, or wind of 60 km/h or more. Wind is the average at 10 m, so gusts are not counted.
+- Each alert has a key (the event and the place, and for rough weather the kind and the day). Sent keys are kept for three days, so a restart or reload never repeats an alert, and a blocked notification is not retried every half minute.
+- Quiet hours may run past midnight and apply to everything, including the morning summary, which can be sent from its time up to three hours later. The sheet warns when the summary time falls inside quiet hours.
+- The Mac app shows notifications through its main process, so clicking one brings the window back. The web version uses the browser's notifications and asks permission when the first alert is switched on. The app cannot see macOS's own notification setting, so the sheet only points to System Settings.
+- The Mac window no longer lets background timers slow down, so alerts and the 30-second check run on time while hidden.
+- Alerts follow the place on the Now screen, not every saved place.
+
 ## 1.4.0 — 2026-12-11
 
 - The map is a small tile viewer written for this app (Web Mercator maths, drag, scroll and button zoom) rather than a map library, so it adds no dependency. Whole-number zoom from 3 to 9.

@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { app, BrowserWindow, ipcMain, Menu, screen, session } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, Notification, screen, session } from 'electron';
 import { usableBounds } from './bounds';
 import * as updater from './updater';
 
@@ -51,6 +51,8 @@ function createWindow() {
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,
+      // Alerts must be checked while the window is hidden.
+      backgroundThrottling: false,
       // Scrolling the dial should click even before the first mouse press.
       autoplayPolicy: 'no-user-gesture-required',
     },
@@ -109,6 +111,12 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => (quitting = true));
   app.on('window-all-closed', () => {});
 
+  ipcMain.on('notify', (_, title: unknown, body: unknown) => {
+    if (typeof title !== 'string' || typeof body !== 'string' || !Notification.isSupported()) return;
+    const note = new Notification({ title: title.slice(0, 100), body: body.slice(0, 300) });
+    note.on('click', showWindow);
+    note.show();
+  });
   ipcMain.handle('update:get', () => updater.getState());
   ipcMain.handle('update:check', () => updater.check());
   ipcMain.handle('update:apply', () => updater.apply());
@@ -122,7 +130,7 @@ if (!app.requestSingleInstanceLock()) {
 
   void app.whenReady().then(() => {
     createMenu();
-    // Only location may be asked for, and only by the app's own page.
+    // Only location may be asked for, and only by the app's own page. Notifications go through the main process.
     session.defaultSession.setPermissionRequestHandler((_, permission, allow) => allow(permission === 'geolocation'));
     createWindow();
     void updater.check();

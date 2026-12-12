@@ -7,7 +7,7 @@ A minimal, tactile weather app for Mac and the web.
 
 So far: live conditions for any city, a swipeable giant number
 (temperature, feels like, wind, humidity, UV, rain chance, pressure), a 48-hour
-strip with a 3D scrub dial, a 7-day outlook, saved places with a grid, list and 3D globe, a rain radar with play-back, themes,
+strip with a 3D scrub dial, a 7-day outlook, saved places with a grid, list and 3D globe, a rain radar with play-back, rain, rough-weather and morning alerts, themes,
 click sounds, a °C/°F switch and an update button. See [`PLAN.md`](./PLAN.md) for what is coming and
 [`CHANGELOG.md`](./CHANGELOG.md) for what has changed.
 

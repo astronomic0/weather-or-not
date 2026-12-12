@@ -45,6 +45,22 @@ On first launch, search for a city. After that, the **Places** screen holds up t
 
 If the app cannot refresh, it keeps showing the last forecast and says how old it is; click that line to try again.
 
+## Alerts
+
+Press **B** or click **Alerts** at the bottom. Alerts are for the place on your Now screen, and all start off.
+
+| Alert | When it is sent |
+|---|---|
+| Rain soon | Rain turns likely (60% or more) within the next three hours |
+| Rough weather | Storms, heavy rain or snow, freezing rain or strong wind in the next twelve hours |
+| Morning summary | Once a day at the time you pick |
+
+**Quiet hours** hold everything back between two times. **Send a test** shows a notification right away.
+
+Alerts are checked while the app is open. The Mac app keeps checking with its window closed, but not after you quit it with ⌘Q, and on the web the page must stay open. If nothing appears, check your notification settings (System Settings → Notifications on the Mac, site settings in a browser).
+
+These come from forecast data, not an official warning service. Do not rely on them for safety.
+
 ## Settings
 
 | To | Do this |

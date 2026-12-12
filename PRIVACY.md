@@ -5,7 +5,7 @@ Weather or Not has no accounts, ads or analytics, and collects no data.
 From v1.1.0 it asks Open-Meteo for the weather at the places you search for.
 Open-Meteo receives those coordinates and your IP address. If you press
 "Use my location", your device's location (rounded to about a kilometre) is
-used the same way. Saved places stay on your device.
+used the same way. Saved places and alert settings stay on your device. Alerts are worked out on your device from the forecast; nothing about them is sent anywhere.
 
 On the Radar screen, map pictures come from Esri and rain pictures from
 RainViewer. They can see your IP address and which part of the map you are

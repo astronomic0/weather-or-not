@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { AlertsSheet } from './alerts/AlertsSheet';
+import { parseAlerts } from './alerts/rules';
+import { useAlerts } from './alerts/useAlerts';
 import { Hero } from './hero/Hero';
 import { HourlyView } from './hero/HourlyView';
 import { WeekView } from './hero/WeekView';
@@ -27,6 +30,8 @@ export function App() {
   const systemDark = useDark();
   const [themes] = usePersisted('themes', parseThemes);
   const [help, setHelp] = useState(false);
+  const [alertsOpen, setAlertsOpen] = useState(false);
+  const [alerts, setAlerts] = usePersisted('alerts', parseAlerts);
   const [place, setPlace] = usePersisted('place', parsePlace);
   const [saved, setSaved] = usePersisted('places', parsePlaceList);
   const [choosing, setChoosing] = useState(false);
@@ -46,6 +51,7 @@ export function App() {
   useEffect(() => {
     if (place && !saved.some((p) => samePlace(p, place)) && saved.length < MAX_PLACES) setSaved((list) => [...list, place]);
   }, [place]);
+  useAlerts(place, alerts, settings.unit, settings.hour12);
   const full = saved.length >= MAX_PLACES;
   const addPlace = (p: Place) => {
     const known = saved.find((q) => samePlace(q, p));
@@ -128,6 +134,7 @@ export function App() {
     p: () => showMode('Places'),
     r: () => showMode('Radar'),
     k: toggleHours,
+    b: () => setAlertsOpen(true),
     n: () => showMode('Now'),
     h: () => showMode('Hourly'),
     w: () => showMode('Week'),
@@ -222,6 +229,7 @@ export function App() {
         <UpdateButton />
         <nav>
           {text(settings.hour12 ? '12h' : '24h', toggleHours, '12 or 24 hour (K)')}
+          {text('Alerts', () => setAlertsOpen(true), 'Notifications (B)')}
           {text(`°${settings.unit}`, toggleUnit, 'Celsius or Fahrenheit (U)')}
           {text('Theme', nextTheme, 'Next theme (T)')}
           {text(settings.sound ? 'Clicks on' : 'Clicks off', toggleSound, 'Click sounds (M)')}
@@ -235,6 +243,9 @@ export function App() {
           onPick={addPlace}
           onClose={() => setChoosing(false)}
         />
+      )}
+      {alertsOpen && (
+        <AlertsSheet settings={alerts} change={(patch) => setAlerts((a) => ({ ...a, ...patch }))} placeName={place?.name ?? null} onClose={() => setAlertsOpen(false)} />
       )}
       {help && <HelpSheet onClose={() => setHelp(false)} />}
     </div>

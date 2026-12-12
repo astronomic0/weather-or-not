@@ -21,6 +21,21 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.5.0 — 2026-12-11
+
+### Added
+
+- **Alerts.** Press B or click Alerts at the bottom to choose notifications for the place on your Now screen. All of them start off.
+- **Rain soon.** A notification when rain turns likely in the next three hours.
+- **Rough weather.** Storms, heavy rain or snow, freezing rain and strong wind coming in the next twelve hours. This is forecast data, not an official warning.
+- **Morning summary.** Today's conditions, high, low and chance of rain, once a day at a time you pick.
+- **Quiet hours.** No alerts between two times, from 10 PM to 7 AM to begin with.
+- **Send a test** to check that notifications reach you.
+
+### Changed
+
+- **The Mac app keeps checking with its window closed.** Quit it with ⌘Q and alerts stop.
+
 ## 1.4.0 — 2026-12-11
 
 ### Added

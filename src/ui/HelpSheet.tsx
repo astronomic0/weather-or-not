@@ -12,6 +12,7 @@ const SHORTCUTS: [keys: string, does: string][] = [
   [', .', 'Previous or next radar picture'],
   ['+ −', 'Zoom the radar map'],
   ['C', 'Centre the radar on this place'],
+  ['B', 'Alerts and notifications'],
   ['U', '°C or °F'],
   ['K', '12 or 24 hour'],
   ['T', 'Next theme'],

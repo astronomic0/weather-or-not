@@ -13,4 +13,6 @@ export interface DesktopBridge {
   onUpdateState(listener: (state: UpdateState) => void): () => void;
   checkForUpdates(): Promise<void>;
   applyUpdate(): Promise<void>;
+  /** Shows a macOS notification. Clicking it brings the window back. */
+  notify(title: string, body: string): void;
 }
