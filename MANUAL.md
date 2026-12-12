@@ -14,6 +14,16 @@ Under the number on Now and Hourly, click **Temp**, **Feels like**, **Wind**, **
 - **Hourly:** the next 48 hours. Turn the dial, scroll over it, use **←** and **→**, swipe, or click an hour in the strip. The giant number shows the chosen hour for the chosen measure.
 - **Week:** seven days with the low and high of each.
 
+## Air
+
+Press **Q** or click **Air**. Three gauges for the place on your Now screen:
+
+- **Air quality.** US index with its level, and PM2.5, PM10 and ozone underneath.
+- **UV index.** The current hour's UV and its level.
+- **Pollen.** The strongest of six kinds, with all of them listed below. Pollen data only covers Europe; elsewhere it says there is none.
+
+Air quality and pollen load only while this screen is open and refresh every 30 minutes.
+
 ## Radar
 
 A rain map centred on your current place. Your saved places are marked on it, and the current one is orange.

@@ -2,6 +2,14 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.7.0 — 2026-12-11
+
+- Air data comes from Open-Meteo's separate air quality service (`air-quality-api.open-meteo.com`), added to the content security policy. It is fetched only while the Air screen is open and again every 30 minutes; the weather forecast request is unchanged.
+- The index shown is the US AQI (0–500, gauge scale to 300), not the European one, to match the "Unhealthy for sensitive groups" wording most people know. Levels follow the US EPA breakpoints.
+- UV on the gauge is the current-hour value already in the forecast, so no extra request. The level names are the same as the UV measure on the Now screen.
+- Pollen comes back null everywhere outside Europe (checked: Orlando all null, Paris numeric). Null kinds are dropped, zeros are kept, so "None" means measured zero and "No data here" means the model has nothing. Pollen levels (None under 1, Low under 20, Moderate under 80, High under 200, Very high above) are approximate grains/m³ cut-offs, and the screen says it is a forecast model, not a count.
+- The gauge is a plain SVG half circle (bands + needle), no library. A reading of nothing greys the bands and hides the needle.
+
 ## 1.6.0 — 2026-12-11
 
 - The tint maps the WMO weather code and day/night flag to one of seven skies (`src/theme/tint.ts`) and mixes a fixed colour into the theme: 16% into the background, 12% into the dial body, 20% into the globe ocean. Text and accent are untouched, so contrast is unchanged in practice; a test checks the Dark theme's text stays above 7:1 in every sky. The tint is applied after the theme is resolved, so everything (map choice of light or dark basemap, globe, dial) follows it. The editor works on the untinted theme so saved colors are never the tinted ones.

@@ -172,3 +172,19 @@ input[type='checkbox'] { accent-color: var(--accent); }
 .colors label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .colors input[type='color'] { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 .sheet .sub { text-align: left; padding: 0; }
+
+/* Air screen */
+.air { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 0 16px; overflow-y: auto; }
+.gauges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
+.gauge { display: flex; flex-direction: column; align-items: center; width: min(260px, 80vw); }
+.gauge svg { width: 100%; }
+.gauge .track { fill: none; stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 16; stroke-linecap: butt; }
+.gauge .band { fill: none; stroke-width: 16; }
+.gauge .needle { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.gauge .hub { fill: var(--ink); }
+.gauge-value { margin-top: 2px; font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.gauge figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; text-align: center; }
+.gauge figcaption span { font-size: 13px; opacity: 0.7; }
+.air-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 13px; }
+.air-details div { display: flex; gap: 6px; }
+.air-details dt { opacity: 0.6; }

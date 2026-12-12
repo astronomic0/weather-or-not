@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { AirView } from './air/AirView';
+import { useAir } from './air/useAir';
 import { AlertsSheet } from './alerts/AlertsSheet';
 import { parseAlerts } from './alerts/rules';
 import { useAlerts } from './alerts/useAlerts';
@@ -25,7 +27,7 @@ import { MAX_PLACES, METRICS, parsePlace, parsePlaceList, samePlace, type Metric
 import { useOverviews } from './weather/useOverviews';
 import { useWeather } from './weather/useWeather';
 
-const MODES = ['Now', 'Hourly', 'Week', 'Places', 'Radar'] as const;
+const MODES = ['Now', 'Hourly', 'Week', 'Air', 'Places', 'Radar'] as const;
 type Mode = (typeof MODES)[number];
 
 export function App() {
@@ -56,6 +58,7 @@ export function App() {
   useEffect(() => {
     if (place && !saved.some((p) => samePlace(p, place)) && saved.length < MAX_PLACES) setSaved((list) => [...list, place]);
   }, [place]);
+  const { state: airState, retry: retryAir } = useAir(place, mode === 'Air');
   useAlerts(place, alerts, settings.unit, settings.hour12);
   const full = saved.length >= MAX_PLACES;
   const addPlace = (p: Place) => {
@@ -139,6 +142,7 @@ export function App() {
     m: toggleSound,
     p: () => showMode('Places'),
     r: () => showMode('Radar'),
+    q: () => showMode('Air'),
     k: toggleHours,
     b: () => setAlertsOpen(true),
     ',': () => setStyleOpen(true),
@@ -192,6 +196,16 @@ export function App() {
           search={() => setChoosing(true)}
           found={addPlace}
         />
+        ) : mode === 'Air' ? (
+          place ? (
+            <AirView state={airState} retry={retryAir} uv={weather ? weather.uv : null} place={place} />
+          ) : (
+            <main>
+              <div className="stage">
+                <p className="sub">Choose a place first.</p>
+              </div>
+            </main>
+          )
         ) : mode === 'Radar' ? (
           <main className="full">
             {place ? (

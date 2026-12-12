@@ -21,6 +21,15 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.7.0 — 2026-12-11
+
+### Added
+
+- **Air screen.** Press Q or click Air at the top for three gauges: air quality, UV index and pollen, for the place on your Now screen.
+- **Air quality.** The US index with its level (Good to Hazardous), plus fine particles (PM2.5), coarse particles (PM10) and ozone.
+- **UV.** Today's UV index right now, with its level, on a dial.
+- **Pollen.** Alder, birch, grass, mugwort, olive and ragweed, with the strongest one on the gauge. This data only covers Europe, so elsewhere the screen says there is none instead of guessing.
+
 ## 1.6.0 — 2026-12-11
 
 ### Added

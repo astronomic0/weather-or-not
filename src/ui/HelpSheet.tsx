@@ -3,7 +3,7 @@ import changelog from '../../CHANGELOG.md?raw';
 import { notesFor } from '../lib/changelog';
 
 const SHORTCUTS: [keys: string, does: string][] = [
-  ['N H W P R', 'Now, Hourly, Week, Places, Radar'],
+  ['N H W Q P R', 'Now, Hourly, Week, Air (Q), Places, Radar'],
   ['1 – 7', 'Temp, Feels like, Wind, Humidity, UV, Rain, Pressure'],
   ['← →', 'Previous or next measure (Now) or hour (Hourly)'],
   ['A', 'Add a place (Places)'],
