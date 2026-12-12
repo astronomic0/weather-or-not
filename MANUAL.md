@@ -67,8 +67,20 @@ These come from forecast data, not an official warning service. Do not rely on t
 |---|---|
 | Switch 12 and 24 hour | **12h** / **24h** at the bottom, or **K** |
 | Switch °C and °F | **°C** / **°F** at the bottom, or **U** |
-| Change theme | **Theme** at the bottom, or **T** |
+| Change theme | **Theme** at the bottom, or **T** (steps through them) |
+| Open the Style panel | **Style** at the bottom, or **,** |
 | Turn click sounds on or off | **Clicks** at the bottom, or **M** |
+
+## Style
+
+Open it with **Style** or the comma key.
+
+- **Theme.** Pick one, or **Auto** to follow the system light or dark setting.
+- **Tint with the weather.** Washes the background with the sky at the place on screen. Turn it off for flat theme colors.
+- **Make my own.** Copies the current theme so you can set all six colors and name it. Delete it from the same place.
+- **Sounds.** Mechanical, Arcade or Soft, and Clicks on or off.
+- **My looks.** Type a name and **Save look** to keep the theme, tint, sounds, units and 12/24 hour together (up to 12). Click one to switch, **×** to delete it.
+- **Backup.** **Export to a file** saves settings, themes, looks, alerts and saved places. **Import a file** replaces them with the file's contents and reloads the app. Forecasts are not included; they reload by themselves.
 
 ## Updating
 

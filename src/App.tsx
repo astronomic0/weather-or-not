@@ -8,6 +8,9 @@ import { WeekView } from './hero/WeekView';
 import { PlacesView } from './places/PlacesView';
 import { RadarView } from './radar/RadarView';
 import { PlaceSheet } from './hero/PlaceSheet';
+import { parseLooks } from './presets/model';
+import { StyleSheet } from './presets/StyleSheet';
+import { skyFor, tinted } from './theme/tint';
 import { ACCENTS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
 import { useDark } from './lib/useDark';
@@ -28,7 +31,9 @@ type Mode = (typeof MODES)[number];
 export function App() {
   const [settings, update] = useSettings();
   const systemDark = useDark();
-  const [themes] = usePersisted('themes', parseThemes);
+  const [themes, setThemes] = usePersisted('themes', parseThemes);
+  const [looks, setLooks] = usePersisted('looks', parseLooks);
+  const [styleOpen, setStyleOpen] = useState(false);
   const [help, setHelp] = useState(false);
   const [alertsOpen, setAlertsOpen] = useState(false);
   const [alerts, setAlerts] = usePersisted('alerts', parseAlerts);
@@ -70,7 +75,8 @@ export function App() {
   // First launch: ask where before showing anything.
   const picking = choosing || !place;
 
-  const theme = resolveTheme(settings.theme, themes, systemDark);
+  const base = resolveTheme(settings.theme, themes, systemDark);
+  const theme = settings.tint && weather ? tinted(base, skyFor(weather.code, weather.isDay)) : base;
   const color = ACCENTS[settings.accent]?.color ?? theme.accent;
 
   setSound(settings.sound, settings.pack);
@@ -135,6 +141,7 @@ export function App() {
     r: () => showMode('Radar'),
     k: toggleHours,
     b: () => setAlertsOpen(true),
+    ',': () => setStyleOpen(true),
     n: () => showMode('Now'),
     h: () => showMode('Hourly'),
     w: () => showMode('Week'),
@@ -231,6 +238,7 @@ export function App() {
           {text(settings.hour12 ? '12h' : '24h', toggleHours, '12 or 24 hour (K)')}
           {text('Alerts', () => setAlertsOpen(true), 'Notifications (B)')}
           {text(`°${settings.unit}`, toggleUnit, 'Celsius or Fahrenheit (U)')}
+          {text('Style', () => setStyleOpen(true), 'Themes, sounds, looks and backup (,)')}
           {text('Theme', nextTheme, 'Next theme (T)')}
           {text(settings.sound ? 'Clicks on' : 'Clicks off', toggleSound, 'Click sounds (M)')}
           {text('?', () => setHelp(true), 'Shortcuts and what’s new (?)')}
@@ -246,6 +254,9 @@ export function App() {
       )}
       {alertsOpen && (
         <AlertsSheet settings={alerts} change={(patch) => setAlerts((a) => ({ ...a, ...patch }))} placeName={place?.name ?? null} onClose={() => setAlertsOpen(false)} />
+      )}
+      {styleOpen && (
+        <StyleSheet settings={settings} update={update} theme={base} themes={themes} setThemes={setThemes} looks={looks} setLooks={setLooks} onClose={() => setStyleOpen(false)} />
       )}
       {help && <HelpSheet onClose={() => setHelp(false)} />}
     </div>

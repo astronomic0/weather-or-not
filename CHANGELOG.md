@@ -21,6 +21,17 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.6.0 — 2026-12-11
+
+### Added
+
+- **Weather-tinted themes.** The background takes a soft wash of the sky at the place you are looking at: warm for sun, deep blue for clear nights, blue for rain, icy for snow, violet for storms. It is on by default and can be turned off.
+- **Style panel.** Press comma or click Style at the bottom for themes, sounds, looks and backup in one place.
+- **Make your own theme.** Start from the theme you are using and pick all six colors. You get a warning if the numbers would be hard to read.
+- **Looks.** Save your theme, tint, sounds, units and time format under a name and switch back with one click.
+- **Sounds.** Choose Mechanical, Arcade or Soft clicks.
+- **Export and import.** Save your settings, themes, looks, alerts and places to a file and bring them back on another device.
+
 ## 1.5.0 — 2026-12-11
 
 ### Added

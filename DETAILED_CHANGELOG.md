@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.6.0 — 2026-12-11
+
+- The tint maps the WMO weather code and day/night flag to one of seven skies (`src/theme/tint.ts`) and mixes a fixed colour into the theme: 16% into the background, 12% into the dial body, 20% into the globe ocean. Text and accent are untouched, so contrast is unchanged in practice; a test checks the Dark theme's text stays above 7:1 in every sky. The tint is applied after the theme is resolved, so everything (map choice of light or dark basemap, globe, dial) follows it. The editor works on the untinted theme so saved colors are never the tinted ones.
+- Looks save only `theme, accent, pack, sound, tint, unit, hour12`. Applying one replaces those fields; it never touches places or alerts.
+- Backups are a JSON file with `app`, `format: 1` and a `data` object keyed by storage name. Every section is run through the same parser the app uses when reading its own storage, so a hand-edited or foreign file cannot inject bad values. Files over 1 MB or from another app are refused with a plain message, and the user confirms before anything is overwritten. The forecast cache and sent-alert record are left out on purpose.
+- Sound packs and the custom theme parser already existed from the first scaffold; this release adds the interface for them.
+
 ## 1.5.0 — 2026-12-11
 
 - Alerts have their own forecast fetch for the current place, every 15 minutes, and look at the result every 30 seconds. They do not depend on the screens, so they keep running with the window hidden. They stop when the app is quit or the web page is closed.

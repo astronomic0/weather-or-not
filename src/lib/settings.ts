@@ -22,9 +22,11 @@ export interface Settings {
   pack: Pack;
   unit: (typeof UNITS)[number];
   hour12: boolean;
+  /** Colour the background by the weather at the place on screen. */
+  tint: boolean;
 }
 
-export const DEFAULTS: Settings = { theme: 'system', accent: -1, sound: true, pack: 'mechanical', unit: 'C', hour12: true };
+export const DEFAULTS: Settings = { theme: 'system', accent: -1, sound: true, pack: 'mechanical', unit: 'C', hour12: true, tint: true };
 
 /** Reads saved settings, falling back field by field if anything is missing or damaged. */
 export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS): Settings {
@@ -42,5 +44,6 @@ export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS)
     pack: PACKS.find((p) => p === saved.pack) ?? defaults.pack,
     unit: UNITS.find((u) => u === saved.unit) ?? defaults.unit,
     hour12: typeof saved.hour12 === 'boolean' ? saved.hour12 : defaults.hour12,
+    tint: typeof saved.tint === 'boolean' ? saved.tint : defaults.tint,
   };
 }
