@@ -7,7 +7,7 @@ const hour = (i: number, over: Partial<Conditions> = {}): Conditions => ({
   time: `2026-12-11T${String(10 + i).padStart(2, '0')}:00`, temp: 20, feels: 20, humidity: 50, wind: 10, windFrom: 0, pressure: 1010, code: 1, isDay: true, uv: 1, rain: 10, ...over,
 });
 const weather = (hours: Conditions[]): Weather => ({
-  ...hours[0]!, hours, days: [{ date: '2026-12-11', code: 2, high: 24.4, low: 14.2, rain: 35, uv: 5 }],
+  ...hours[0]!, offset: 0, hours, days: [{ date: '2026-12-11', code: 2, high: 24.4, low: 14.2, rain: 35, uv: 5 }],
 });
 const on = (over: Partial<AlertSettings> = {}): AlertSettings => ({ ...DEFAULT_ALERTS, rainSoon: true, severe: true, morning: true, quiet: false, ...over });
 const at = (h: number, m = 0) => new Date(2026, 11, 11, h, m);

@@ -24,6 +24,16 @@ Press **Q** or click **Air**. Three gauges for the place on your Now screen:
 
 Air quality and pollen load only while this screen is open and refresh every 30 minutes.
 
+## Sky
+
+Press **S** or click **Sky**.
+
+- **Sun path.** Today's arc from sunrise to sunset, with a dot for where the sun is now. The gold ends are golden hour.
+- **Times.** Sunrise, the end of morning golden hour, solar noon, the start of evening golden hour, sunset and the length of the day, for the place on your Now screen.
+- **Moon.** Phase, how much is lit, and the next full and new moon. The picture is the northern hemisphere view.
+
+Near the poles the sun can stay up or down all day; the screen says so. Golden hour is when the sun is within 6° of the horizon. Moon times are approximate to about a day.
+
 ## Radar
 
 A rain map centred on your current place. Your saved places are marked on it, and the current one is orange.

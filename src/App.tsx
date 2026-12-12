@@ -9,6 +9,7 @@ import { HourlyView } from './hero/HourlyView';
 import { WeekView } from './hero/WeekView';
 import { PlacesView } from './places/PlacesView';
 import { RadarView } from './radar/RadarView';
+import { SkyView } from './sky/SkyView';
 import { PlaceSheet } from './hero/PlaceSheet';
 import { parseLooks } from './presets/model';
 import { StyleSheet } from './presets/StyleSheet';
@@ -27,7 +28,7 @@ import { MAX_PLACES, METRICS, parsePlace, parsePlaceList, samePlace, type Metric
 import { useOverviews } from './weather/useOverviews';
 import { useWeather } from './weather/useWeather';
 
-const MODES = ['Now', 'Hourly', 'Week', 'Air', 'Places', 'Radar'] as const;
+const MODES = ['Now', 'Hourly', 'Week', 'Air', 'Sky', 'Places', 'Radar'] as const;
 type Mode = (typeof MODES)[number];
 
 export function App() {
@@ -143,6 +144,7 @@ export function App() {
     p: () => showMode('Places'),
     r: () => showMode('Radar'),
     q: () => showMode('Air'),
+    s: () => showMode('Sky'),
     k: toggleHours,
     b: () => setAlertsOpen(true),
     ',': () => setStyleOpen(true),
@@ -196,6 +198,16 @@ export function App() {
           search={() => setChoosing(true)}
           found={addPlace}
         />
+        ) : mode === 'Sky' ? (
+          place && weather ? (
+            <SkyView weather={weather} lat={place.lat} lon={place.lon} hour12={settings.hour12} />
+          ) : (
+            <main>
+              <div className="stage">
+                <p className="sub">{place ? 'Loading the forecast…' : 'Choose a place first.'}</p>
+              </div>
+            </main>
+          )
         ) : mode === 'Air' ? (
           place ? (
             <AirView state={airState} retry={retryAir} uv={weather ? weather.uv : null} place={place} />

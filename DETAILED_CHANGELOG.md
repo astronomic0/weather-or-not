@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.8.0 — 2026-12-11
+
+- Sunrise and sunset come from the forecast request (two more daily fields, no new service). Open-Meteo gives them as local wall-clock text, so the forecast now also keeps the place's UTC offset (`utc_offset_seconds`) to turn them into real moments. Copies saved by older versions have no offset, so they are discarded once and the next fetch replaces them.
+- Golden hour is not in the forecast, so it is worked out from the sun's height (the usual low-precision solar position formulas, good to a minute or two). Golden hour is taken as the sun being below 6° above the horizon, found by bisection between sunrise and solar noon and between solar noon and sunset. If the sun never gets above 6.5° that day there is no golden hour and the screen shows a dash. The Orlando case in the tests (11 Dec) gives 36 minutes either side, and the sunrise and sunset shown match the forecast data.
+- The moon is computed offline from a known new moon (6 Jan 2000 18:14 UTC) and the mean synodic month of 29.53 days. It is good to about a day, which is enough for phase names, percent lit and "next full moon" dates; the real month varies by up to half a day. Percent lit is (1 − cos(2π·phase))/2. The picture is drawn as seen from the northern hemisphere (lit on the right while waxing); in the south the moon appears flipped.
+- Moonrise and moonset are left out: they need a place-specific calculation and the forecast service does not provide them.
+
 ## 1.7.0 — 2026-12-11
 
 - Air data comes from Open-Meteo's separate air quality service (`air-quality-api.open-meteo.com`), added to the content security policy. It is fetched only while the Air screen is open and again every 30 minutes; the weather forecast request is unchanged.

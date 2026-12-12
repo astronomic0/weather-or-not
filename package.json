@@ -1,7 +1,7 @@
 {
   "name": "weather-or-not",
   "productName": "Weather or Not",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "A minimal, tactile weather app.",
   "author": "astronomic0",
   "private": true,

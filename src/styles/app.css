@@ -188,3 +188,19 @@ input[type='checkbox'] { accent-color: var(--accent); }
 .air-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 13px; }
 .air-details div { display: flex; gap: 6px; }
 .air-details dt { opacity: 0.6; }
+
+/* Sky screen */
+.sky { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 56px; padding: 0 16px; overflow-y: auto; }
+.sun-card, .moon-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sun-card svg { width: min(420px, 86vw); }
+.sun-card .horizon { stroke: color-mix(in srgb, var(--ink) 25%, transparent); stroke-width: 1; }
+.sun-card .path { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 3; stroke-linecap: round; }
+.sun-card .golden { fill: none; stroke: #ffb04a; stroke-width: 5; stroke-linecap: round; }
+.sun-card .sun-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.times { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px 20px; width: 100%; text-align: center; font-size: 13px; }
+.times dt { opacity: 0.6; }
+.times dd { font-weight: 700; font-size: 15px; }
+.moon { width: 120px; height: 120px; }
+.moon-dark { fill: color-mix(in srgb, var(--ink) 16%, transparent); }
+.moon-lit { fill: var(--ink); }
+.moon-card { min-width: 220px; }

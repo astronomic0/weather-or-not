@@ -35,9 +35,14 @@ export interface Day {
   low: number;
   rain: number;
   uv: number;
+  /** Local sunrise and sunset, e.g. 2026-12-11T07:07. Missing where the sun does not rise or set. */
+  sunrise?: string;
+  sunset?: string;
 }
 
 export interface Weather extends Conditions {
+  /** The place's offset from UTC, in seconds. */
+  offset: number;
   /** The next 48 hours, starting with the current hour. */
   hours: Conditions[];
   /** Today and the next six days. */
@@ -100,7 +105,11 @@ export function parseWeather(json: unknown): Weather | null {
     const high = list(j.daily, 'temperature_2m_max', i);
     const low = list(j.daily, 'temperature_2m_min', i);
     if (typeof date !== 'string' || code === null || high === null || low === null) return;
-    days.push({ date, code, high, low, rain: list(j.daily, 'precipitation_probability_max', i) ?? 0, uv: list(j.daily, 'uv_index_max', i) ?? 0 });
+    const text = (key: string) => {
+      const v = (j.daily?.[key] as unknown[] | undefined)?.[i];
+      return typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v) ? v : undefined;
+    };
+    days.push({ date, code, high, low, rain: list(j.daily, 'precipitation_probability_max', i) ?? 0, uv: list(j.daily, 'uv_index_max', i) ?? 0, sunrise: text('sunrise'), sunset: text('sunset') });
   });
 
   return {
@@ -110,6 +119,7 @@ export function parseWeather(json: unknown): Weather | null {
     rain: list(j.hourly, 'precipitation_probability', at) ?? 0,
     hours,
     days,
+    offset: num((json as { utc_offset_seconds?: unknown }).utc_offset_seconds) ?? 0,
   };
 }
 
@@ -126,7 +136,8 @@ const isDay = (x: unknown): x is Day => {
 /** A copy saved on this device: checked again, since it may be old or damaged. */
 export function parseSaved(raw: unknown): Weather | null {
   const w = raw as Weather | null;
-  if (!isConditions(w) || !Array.isArray(w.hours) || !Array.isArray(w.days)) return null;
+  // Copies saved before sun times existed have no offset and are dropped; the next fetch replaces them.
+  if (!isConditions(w) || typeof (w as { offset?: unknown }).offset !== 'number' || !Array.isArray(w.hours) || !Array.isArray(w.days)) return null;
   return w.hours.every(isConditions) && w.days.every(isDay) ? w : null;
 }
 

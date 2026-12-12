@@ -21,6 +21,20 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.8.0 — 2026-12-11
+
+### Added
+
+- **Sky screen.** Press S or click Sky at the top. A sun path for today with a dot where the sun is now, and the time left until sunset.
+- **Sunrise and sunset.** Local times for the place you are looking at, shown in your 12 or 24 hour choice.
+- **Golden hour.** The soft low-light time after sunrise and before sunset, marked in gold on the sun path.
+- **Solar noon and daylight.** When the sun is highest and how long the day is.
+- **Moon.** Today's phase drawn as a moon, how much of it is lit, and the dates of the next full and new moon.
+
+### Changed
+
+- Where the sun does not rise or set (near the poles in winter or summer), the screen says so.
+
 ## 1.7.0 — 2026-12-11
 
 ### Added
